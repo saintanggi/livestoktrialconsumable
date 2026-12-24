@@ -1090,6 +1090,21 @@ html[data-theme="light"] [style*="background:#21262d"], html[data-theme="light"]
     </div>
 
     <div class="panel hidden" id="panelUsers">
+      <h3>Profil Saya</h3>
+      <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--surface2);margin-bottom:18px;">
+        <div class="profile-avatar" id="myProfileAvatar" style="width:84px;height:84px;font-size:30px;flex:0 0 auto;overflow:hidden;">AD</div>
+        <div style="min-width:200px;flex:1;">
+          <div id="myProfileName" style="font-size:18px;font-weight:800;">-</div>
+          <div id="myProfileMeta" style="color:var(--muted);font-weight:600;font-size:13px;margin:3px 0 10px;">-</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <label class="btn btn-primary" for="myProfilePhotoInput" style="cursor:pointer;">Ganti Foto</label>
+            <input aria-label="Pilih foto profil" type="file" id="myProfilePhotoInput" accept="image/*" style="display:none;" onchange="changeMyProfilePhoto(this)">
+            <button class="btn" id="myProfilePhotoRemove" onclick="removeMyProfilePhoto()">Hapus Foto</button>
+          </div>
+          <small style="display:block;margin-top:8px;color:var(--faint);font-weight:600;">Foto akun ini tampil di kiri bawah dan tersimpan mengikuti akun, jadi sama di PC atau HP lain.</small>
+        </div>
+      </div>
+      <div class="users-admin">
       <h3>Manajemen User Terpusat</h3>
       <p>Buat, edit, dan kelola kredensial hak akses akun staf gudang Anda di bawah ini.</p>
       
@@ -1153,6 +1168,7 @@ html[data-theme="light"] [style*="background:#21262d"], html[data-theme="light"]
             </tbody>
           </table>
         </div>
+      </div>
       </div>
     </div>
 
@@ -2894,14 +2910,14 @@ function updateUI() {
     logoutBtn.style.display = 'inline-block';
     userStatus.innerHTML = '' + currentUser.username.toUpperCase();
     authBtns.forEach(b => b.style.display = canAccessDashboard(b.dataset.dash) ? 'inline-block' : 'none');
-    if (usersBtn) usersBtn.style.display = canManageUsersMenu() ? 'inline-block' : 'none';
+    if (usersBtn) usersBtn.style.display = 'inline-block';
     if (adminFooterActions) adminFooterActions.style.display = isAdmin() ? 'flex' : 'none';
     
     // Tampilkan & update profile card GudangKu
     if (profileCard) {
       profileCard.style.display = 'flex';
       const initials = currentUser.username.substring(0, 2).toUpperCase();
-      document.getElementById('sidebarProfileAvatar').textContent = initials;
+      paintAvatar(document.getElementById('sidebarProfileAvatar'));
       document.getElementById('sidebarProfileName').textContent = currentUser.username.toUpperCase();
       document.getElementById('sidebarProfileEmail').textContent = currentUser.login_name ? '@' + currentUser.login_name + ' · AKUN PERMANEN' : (currentUser.email || currentUser.username.toLowerCase() + '@livestock.id');
     }
@@ -2925,6 +2941,86 @@ function updateUI() {
   }
   renderUserTable();
   refreshAll();
+}
+
+
+// ===== FOTO PROFIL AKUN SENDIRI =====
+function myAvatarUrl() {
+  if (!currentUser) return '';
+  if (currentUser.avatar_url) return currentUser.avatar_url;
+  try { return localStorage.getItem('livestok-avatar-' + (currentUser.login_name || currentUser.username)) || ''; } catch (e) { return ''; }
+}
+function paintAvatar(el, size) {
+  if (!el || !currentUser) return;
+  const url = myAvatarUrl();
+  if (url) {
+    el.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = url; img.alt = 'Foto profil ' + currentUser.username;
+    img.style.cssText = 'width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;';
+    el.appendChild(img);
+  } else {
+    el.textContent = currentUser.username.substring(0, 2).toUpperCase();
+  }
+}
+function renderMyProfile() {
+  if (!currentUser) return;
+  paintAvatar(document.getElementById('myProfileAvatar'));
+  paintAvatar(document.getElementById('sidebarProfileAvatar'));
+  const name = document.getElementById('myProfileName');
+  const meta = document.getElementById('myProfileMeta');
+  if (name) name.textContent = currentUser.username.toUpperCase();
+  if (meta) meta.textContent = (currentUser.login_name ? '@' + currentUser.login_name : (currentUser.email || '')) + ' · ' + roleLabel(currentUser.role);
+  const remove = document.getElementById('myProfilePhotoRemove');
+  if (remove) remove.style.display = myAvatarUrl() ? '' : 'none';
+  const manage = canManageUsersMenu();
+  document.querySelectorAll('.users-admin').forEach(el => { el.style.display = manage ? '' : 'none'; });
+}
+async function saveMyAvatarUrl(url) {
+  if (currentUser.auth_type === 'supabase') {
+    const token = await getValidSupabaseAccessToken();
+    if (!token) throw new Error('Sesi login kedaluwarsa, silakan login kembali.');
+    await authApi({ action: 'update_profile', avatar_url: url }, token);
+  } else {
+    try { localStorage.setItem('livestok-avatar-' + (currentUser.login_name || currentUser.username), url); } catch (e) {}
+  }
+  currentUser.avatar_url = url;
+  sessionStorage.setItem('stock_user', JSON.stringify(currentUser));
+  if (currentUser.auth_type === 'supabase') localStorage.setItem('stock_auth_user', JSON.stringify(currentUser));
+}
+async function changeMyProfilePhoto(input) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file || !currentUser) return;
+  if (!file.type.startsWith('image/')) { showToast('File harus berupa gambar.', 'error'); return; }
+  if (file.size > 8 * 1024 * 1024) { showToast('Foto maksimal 8 MB.', 'error'); return; }
+  try {
+    showToast('Mengunggah foto profil...', 'info');
+    // Potong persegi tengah dan kecilkan ke 512px supaya ringan.
+    const bmp = await createImageBitmap(file);
+    const side = Math.min(bmp.width, bmp.height);
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 512;
+    canvas.getContext('2d').drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, 512, 512);
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.88));
+    const owner = String(currentUser.user_id || currentUser.login_name || currentUser.username).replace(/[^a-zA-Z0-9-]/g, '');
+    const url = await uploadFotoSj(blob, `profil/${owner}-${Date.now()}.jpg`);
+    await saveMyAvatarUrl(url);
+    renderMyProfile(); updateUI();
+    showToast('Foto profil berhasil diganti.', 'success');
+  } catch (err) {
+    showToast('Gagal mengganti foto: ' + err.message, 'error');
+  }
+}
+async function removeMyProfilePhoto() {
+  if (!currentUser || !confirm('Hapus foto profil akun ini?')) return;
+  try {
+    await saveMyAvatarUrl('');
+    renderMyProfile(); updateUI();
+    showToast('Foto profil dihapus.', 'success');
+  } catch (err) {
+    showToast('Gagal menghapus foto: ' + err.message, 'error');
+  }
 }
 
 let cloudUsers = [];
@@ -3076,8 +3172,9 @@ async function authApi(body, token=''){
   if(isVercel){const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:`Bearer ${token}`}:{})},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Autentikasi gagal');return j;}
   let url=`${SUPABASE_URL}/auth/v1/token?grant_type=${body.action==='refresh'?'refresh_token':'password'}`;
   if(body.action==='logout'){url=`${SUPABASE_URL}/auth/v1/logout`;}
-  const payload=body.action==='login'?{email:body.email,password:body.password}:body.action==='refresh'?{refresh_token:body.refresh_token}:null;
-  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${token||SUPABASE_ANON_KEY}`},body:payload?JSON.stringify(payload):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||j.message||'Autentikasi gagal');return j;
+  if(body.action==='update_profile'){url=`${SUPABASE_URL}/auth/v1/user`;}
+  const payload=body.action==='login'?{email:body.email,password:body.password}:body.action==='refresh'?{refresh_token:body.refresh_token}:body.action==='update_profile'?{data:{avatar_url:body.avatar_url||''}}:null;
+  const r=await fetch(url,{method:body.action==='update_profile'?'PUT':'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:`Bearer ${token||SUPABASE_ANON_KEY}`},body:payload?JSON.stringify(payload):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||j.message||'Autentikasi gagal');return j;
 }
 async function getValidSupabaseAccessToken(){
   const s=readAuthSession();if(!s?.access_token)return null;
@@ -3095,7 +3192,7 @@ async function loginWithSupabase(email,password,loginName=''){
     username:profile?.display_name||permanentUsername||email.split('@')[0],
     email:permanentUsername?'':email,
     login_name:permanentUsername||null,
-    role,auth_type:'supabase',user_id:session.user.id
+    role,auth_type:'supabase',user_id:session.user.id,avatar_url:session.user?.user_metadata?.avatar_url||''
   };
   sessionStorage.setItem('stock_user',JSON.stringify(currentUser));localStorage.setItem('stock_auth_user',JSON.stringify(currentUser));return currentUser;
 }
@@ -6804,7 +6901,7 @@ document.addEventListener('DOMContentLoaded', function() {
       }
 
       showPanel(dash);
-      if (dash === 'users') { renderUserTable(); loadCloudUsers(); loadEmailSettings(); return; }
+      if (dash === 'users') { renderMyProfile(); if (canManageUsersMenu()) { renderUserTable(); loadCloudUsers(); loadEmailSettings(); } return; }
       if (dash === 'po') { activeTab = 'po_list'; switchPoTab('list'); return; }
 
       if (dash === 'ho') activeTab = 'ho';

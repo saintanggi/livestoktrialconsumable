@@ -24,6 +24,14 @@ module.exports = async (req, res) => {
     url = `${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`;
     body = { refresh_token: String(req.body?.refresh_token || '') };
     if (!body.refresh_token) return res.status(400).json({ error: 'Refresh token tidak tersedia' });
+  } else if (action === 'update_profile') {
+    // Pengguna mengubah foto profil akunnya sendiri lewat metadata Auth.
+    if (!token) return res.status(401).json({ error: 'Sesi login tidak tersedia' });
+    const avatarUrl = String(req.body?.avatar_url || '');
+    const valid = avatarUrl === '' || avatarUrl.startsWith(`${SUPABASE_URL}/storage/v1/object/public/surat-jalan/profil/`);
+    if (!valid) return res.status(400).json({ error: 'URL foto profil tidak valid' });
+    url = `${SUPABASE_URL}/auth/v1/user`;
+    body = { data: { avatar_url: avatarUrl } };
   } else if (action === 'logout') {
     url = `${SUPABASE_URL}/auth/v1/logout`;
     if (!token) return res.status(200).json({ success: true });
@@ -33,7 +41,7 @@ module.exports = async (req, res) => {
 
   try {
     const response = await fetch(url, {
-      method: 'POST',
+      method: action === 'update_profile' ? 'PUT' : 'POST',
       headers: {
         'Content-Type': 'application/json',
         apikey: SUPABASE_ANON_KEY,
