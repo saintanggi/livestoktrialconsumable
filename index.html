@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* Tema diterapkan sebelum halaman digambar agar tidak berkedip. */
+(function(){try{var t=localStorage.getItem('livestok-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdnjs.cloudflare.com">
@@ -532,6 +536,63 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .executive-clickable::after{ opacity:.85 !important; }
 }
 </style>
+
+<style>
+/* ===== MODE TERANG 24 Des 2026 =====
+   Pasangan mode gelap hitam elegan: dasar terang bersih, aksen merah
+   SiCepat sama, tulisan tebal kontras tinggi di kedua mode. */
+html[data-theme="light"]{ --bg:#f4f4f5; --surface:#ffffff; --surface2:#ececee;
+  --border:#d4d4d8; --text:#111113; --muted:#3f3f46; --faint:#52525b; color-scheme:light; }
+html[data-theme="light"] body{ background:var(--bg) !important; color:var(--text) !important; }
+html[data-theme="light"] .sidebar{ background:#ffffff !important; }
+html[data-theme="light"] .brand h1{ color:#111113 !important; }
+html[data-theme="light"] .dash-btn{ color:#27272a !important; }
+html[data-theme="light"] .dash-btn:hover:not(.active){ background:var(--surface2) !important; color:#111113 !important; }
+html[data-theme="light"] .dash-btn.active{ background:rgba(227,30,36,.10) !important; color:#111113 !important; }
+html[data-theme="light"] .main-content{ background:var(--bg) !important; }
+html[data-theme="light"] .topbar-title-long{ color:#111113 !important; }
+html[data-theme="light"] .panel h3, html[data-theme="light"] .modal-card h3,
+html[data-theme="light"] h3[style], html[data-theme="light"] h4[style]{ color:#111113 !important; }
+html[data-theme="light"] .btn{ background:#ffffff !important; color:#111113 !important; }
+html[data-theme="light"] .btn:hover{ background:var(--surface2) !important; color:#111113 !important; }
+html[data-theme="light"] .btn-primary{ background:var(--red) !important; color:#ffffff !important; }
+html[data-theme="light"] .btn-primary:hover{ background:var(--red-dark) !important; color:#ffffff !important; }
+html[data-theme="light"] .search-box input, html[data-theme="light"] .local-search-input,
+html[data-theme="light"] .form-group input, html[data-theme="light"] .form-group select,
+html[data-theme="light"] .date-filter-box input, html[data-theme="light"] select,
+html[data-theme="light"] textarea{ background:#ffffff !important; color:#111113 !important; }
+html[data-theme="light"] .kpi .value{ color:#111113 !important; }
+html[data-theme="light"] th{ background:var(--surface2) !important; color:#3f3f46 !important; }
+html[data-theme="light"] td{ color:#18181b !important; border-bottom:1px solid #e4e4e7 !important; }
+html[data-theme="light"] tr:hover td{ background:#f4f4f5 !important; color:#111113 !important; }
+html[data-theme="light"] .col-item{ color:#111113 !important; }
+html[data-theme="light"] .tab-btn.active{ color:#111113 !important; }
+html[data-theme="light"] .tab-btn:hover{ color:#111113 !important; }
+html[data-theme="light"] .chart-card h4{ color:#111113 !important; }
+html[data-theme="light"] .toast.info{ background:#111113 !important; color:#ffffff !important; }
+html[data-theme="light"] .profile-name{ color:#111113 !important; }
+html[data-theme="light"] .executive-clickable::after{ color:#52525b !important; }
+html[data-theme="light"] .scroll::-webkit-scrollbar-track{ background:var(--surface2) !important; }
+html[data-theme="light"] .scroll::-webkit-scrollbar-thumb{ background:#a1a1aa !important; }
+html[data-theme="light"] [style*="color:#a29dbd"], html[data-theme="light"] [style*="color: #a29dbd"],
+html[data-theme="light"] [style*="color:#8b86a7"], html[data-theme="light"] [style*="color:#8b949e"]{ color:#3f3f46 !important; }
+html[data-theme="light"] [style*="color:#f2a93b"], html[data-theme="light"] [style*="color: #f2a93b"]{ color:#92400e !important; }
+html[data-theme="light"] [style*="color:#67e8f9"], html[data-theme="light"] [style*="color:#58a6ff"]{ color:#075985 !important; }
+html[data-theme="light"] [style*="color:#c4b5fd"], html[data-theme="light"] [style*="color:#ba75ff"]{ color:#6d28d9 !important; }
+html[data-theme="light"] [style*="color:#4ade80"]{ color:#15803d !important; }
+html[data-theme="light"] [style*="color:#fbbf24"]{ color:#92400e !important; }
+html[data-theme="light"] input[type="date"]{ color-scheme:light; }
+html[data-theme="light"] .dash-btn[style]{ color:#27272a !important; }
+html[data-theme="light"] .dash-btn.active[style]{ color:#111113 !important; }
+html[data-theme="light"] .badge.ok{ color:#15803d !important; }
+html[data-theme="light"] .badge.warn{ color:#92400e !important; }
+html[data-theme="light"] .badge.crit{ color:#b91419 !important; }
+html[data-theme="light"] .tab-btn .count{ background:var(--surface2) !important; color:#111113 !important; }
+html[data-theme="light"] .date-filter-box{ color:#3f3f46 !important; }
+html[data-theme="light"] [style*="color:#a5f3fc"], html[data-theme="light"] [style*="color: #a5f3fc"]{ color:#155e75 !important; }
+html[data-theme="light"] [style*="background:#21262d"], html[data-theme="light"] [style*="background: #21262d"]{ background:var(--surface2) !important; }
+#themeToggleBtn{ white-space:nowrap; }
+</style>
 </head>
 <body>
 <div class="mobile-sidebar-overlay" onclick="toggleMobileMenu(false)"></div>
@@ -621,6 +682,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
       <span class="topbar-title-long" style="font-size: 13px; font-weight: bold; color: #f2a93b;">Control Room & Analytics</span>
     </div>
     <div class="search-box">
+      <button class="btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Ganti mode terang atau gelap">☀️ Mode Terang</button>
       <input aria-label="Cari global" id="globalSearch" placeholder="Cari global..." autocomplete="off">
     </div>
   </div>
@@ -6624,7 +6686,24 @@ function refreshAll() {
   showPanel(activeDash);
 }
 
+
+// ===== MODE GELAP / TERANG =====
+// Bawaan gelap. Pilihan pengguna tersimpan di browser ini saja.
+function currentTheme() { return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
+function updateThemeButton() {
+  const btn = document.getElementById('themeToggleBtn');
+  if (btn) btn.textContent = currentTheme() === 'light' ? '🌙 Mode Gelap' : '☀️ Mode Terang';
+}
+function toggleTheme() {
+  const next = currentTheme() === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('livestok-theme', next); } catch (e) {}
+  updateThemeButton();
+  showToast(next === 'light' ? 'Mode terang aktif' : 'Mode gelap aktif', 'info');
+}
+
 document.addEventListener('DOMContentLoaded', function() {
+  updateThemeButton();
   initData(); // sudah termasuk hitung ulang stok dari cache
   populateGlobalGerai();
   loadGlobalFilterState();
