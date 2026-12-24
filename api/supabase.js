@@ -53,15 +53,14 @@ module.exports = async (req, res) => {
       body: ['POST', 'PATCH', 'PUT'].includes(req.method) ? JSON.stringify(req.body) : null
     });
 
+    // Teruskan body apa adanya tanpa JSON.parse + stringify ulang:
+    // halaman log bisa 2,5 MB, memprosesnya dua kali di proxy hanya
+    // menambah waktu tunggu. Isi respons persis sama seperti dari
+    // Supabase, status dan header autentikasi tidak berubah.
     const responseText = await response.text();
-    let responseData = null;
-    try {
-      responseData = responseText ? JSON.parse(responseText) : null;
-    } catch (e) {
-      responseData = responseText;
-    }
-
-    res.status(response.status).json(responseData);
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(response.status).send(responseText);
   } catch (error) {
     console.error('API Proxy Error:', error);
     res.status(500).json({ error: error.message });

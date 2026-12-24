@@ -5,12 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="preconnect" href="https://qdljeibmnolizjprignz.supabase.co">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjN2MzYWVkIiAvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2VjNDA3YSIgLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48Y2lyY2xlIGN4PSIxNiIgY3k9IjE2IiByPSIxNSIgZmlsbD0iIzEzMTAyNCIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjEuNSIgLz48cGF0aCBkPSJNMTYgNiBMMjUgMTAuNSBMMTYgMTUgTDcgMTAuNSBaIiBmaWxsPSJ1cmwoI2cpIiBvcGFjaXR5PSIwLjkiIC8+PHBhdGggZD0iTTcgMTAuNSBMMTYgMTUgTDE2IDI2IEw3IDIxLjUgWiIgZmlsbD0iIzdjM2FlZCIgb3BhY2l0eT0iMC44IiAvPjxwYXRoIGQ9Ik0yNSAxMC41IEwxNiAxNSBMMTYgMjYgTDI1IDIxLjUgWiIgZmlsbD0iI2VjNDA3YSIgb3BhY2l0eT0iMC44IiAvPjxjaXJjbGUgY3g9IjE2IiBjeT0iMTUiIHI9IjEuNSIgZmlsbD0iI2ZmZiIgLz48L3N2Zz4=">
 <title>Live Stock Control Room & Analytics</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Performa muat awal (Des 2026): XLSX hanya dipakai saat upload/export, jadi
+     dimuat async agar tidak memblokir tampilan + tarikan data. Chart.js defer:
+     diunduh paralel, tetap siap sebelum DOMContentLoaded. Library supabase-js
+     tidak dimuat lagi karena tidak pernah dipakai (klien REST buatan sendiri
+     di bawah yang dipakai untuk semua query). -->
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
 
   body { background: #0c0f16; color: #e6edf3; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
@@ -1733,10 +1740,16 @@ function genId() {
   return 'id_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4);
 }
 
+let lastCacheSaveFailAt = 0;
 function saveData() {
   // Cache lokal HANYA cadangan: kalau penuh (log saja sudah ~7 MB di
   // 20 ribu baris dan terus tumbuh), kegagalan simpan TIDAK BOLEH
   // menggagalkan tarikan dari cloud atau membuat layar kembali ke cache lama.
+  // Performa: menulis cache berarti JSON.stringify seluruh data (32 ribu+
+  // log) secara sinkron. Kalau baru saja gagal karena penuh, jangan ulangi
+  // stringify raksasa itu di setiap aksi selama 60 detik berikutnya —
+  // hasilnya pasti sama, hanya membuat layar tersendat.
+  if (Date.now() - lastCacheSaveFailAt < 60000) return;
   try {
     localStorage.setItem('stock_data', JSON.stringify(data));
   } catch (e) {
@@ -1744,8 +1757,18 @@ function saveData() {
       const slim = { ...data, audit: [] };
       localStorage.setItem('stock_data', JSON.stringify(slim));
     } catch (e2) {
+      lastCacheSaveFailAt = Date.now();
       console.warn('Cache lokal penuh, data tetap ditampilkan dari cloud:', e2);
     }
+  }
+}
+
+// Tulis cache sesudah layar selesai menggambar data, bukan sebelumnya.
+function scheduleSaveData() {
+  if (typeof requestIdleCallback === 'function') {
+    requestIdleCallback(() => saveData(), { timeout: 2000 });
+  } else {
+    setTimeout(saveData, 1000);
   }
 }
 
@@ -1804,8 +1827,9 @@ function initData() {
     data.stock_mappings = [];
     saveData();
   } else {
-    recalculateStok();
-    saveData();
+    // Data baru saja dibaca dari cache: hitung ulang stoknya saja,
+    // tidak perlu menulis cache yang sama persis kembali.
+    recalculateStok(true);
   }
 }
 
@@ -1843,13 +1867,21 @@ function normalizeItemCode(code) {
   return LEGACY_ITEM_CODE_ALIASES[clean] || clean;
 }
 
-function recalculateStok() {
+function recalculateStok(skipSave) {
+  // Peta kode -> barang per gudang, dibangun sekali. Dulu setiap log
+  // (32 ribu+) memindai daftar barang dengan .find(), sekarang langsung
+  // ketemu. Barang pertama dengan kode yang sama tetap yang dipakai,
+  // sama seperti .find() sebelumnya. Hasil hitung tidak berubah.
+  const itemByKey = {};
   ['ho','agen','return','clm'].forEach(key => {
+    const byKode = new Map();
     data[key].forEach(item => {
       item.akhir = item.awal || 0;
       item.totalIn = 0;
       item.totalOut = 0;
+      if (!byKode.has(item.kode)) byKode.set(item.kode, item);
     });
+    itemByKey[key] = byKode;
   });
 
   data.logs.forEach(log => {
@@ -1862,7 +1894,7 @@ function recalculateStok() {
 
     const normalizedCode = normalizeItemCode(log.kode);
     if (normalizedCode !== log.kode) log.kode = normalizedCode;
-    const item = data[targetKey].find(i => i.kode === normalizedCode);
+    const item = itemByKey[targetKey].get(normalizedCode);
     if (item) {
       if (log.in !== '-' && log.in !== '') {
         const valIn = num(log.in);
@@ -1883,7 +1915,7 @@ function recalculateStok() {
     });
   });
 
-  saveData();
+  if (!skipSave) saveData();
 }
 
 // ===== STOK PER PERIODE (Filter Tanggal di Tab Stok HO/AGEN/RETURN) =====
@@ -2245,17 +2277,37 @@ async function syncBulkDeleteToGAS(sheet, ids, skipQueue = false) {
 }
 
 
-// Tarik SEMUA baris dari sebuah tabel per halaman (1000 baris/halaman).
+// Tarik SEMUA baris dari sebuah tabel.
 // Perbaikan Nov 2026: log_transaksi sudah 20.508 baris, sedangkan pullData
 // lama hanya .limit(20000) dengan urutan terbaru dulu, sehingga 508 baris
 // tertua (1-3 Agustus + sebagian 4 Agustus) tidak pernah ketarik dan
 // tampak hilang di layar, padahal datanya masih utuh di Supabase.
 // Urutan kedua (id) membuat pagination stabil untuk tanggal yang sama.
-// Jaminan ke depan: TIDAK ADA batas jumlah baris/halaman di sini. Loop
-// berhenti hanya saat server mengembalikan halaman yang tidak penuh,
-// jadi mau 20 ribu, 200 ribu, atau lebih, semuanya tetap ketarik.
+//
+// Performa Des 2026: log sudah 32.438 baris. Cara Nov 2026 menariknya
+// per 1.000 baris SECARA BERURUTAN (33x bolak-balik, terukur ±58 detik
+// hanya untuk log). Sekarang: hitung total baris dulu (select=count),
+// lalu halaman-halaman 10.000 baris ditarik BERSAMAAN (maks 4 sekaligus)
+// dan disusun kembali sesuai urutan halamannya. Jumlah baris yang
+// diterima diverifikasi sama persis dengan totalnya; kalau tidak cocok
+// (mis. data berubah di tengah tarikan) atau count gagal, otomatis
+// kembali ke cara lama yang berurutan per 1.000 baris sampai halaman
+// tidak penuh. Jadi jaminan lamanya tetap: TIDAK ADA batas jumlah
+// baris, mau 32 ribu, 200 ribu, atau lebih, semuanya tetap ketarik,
+// tidak ada yang terpotong. Batas server terukur 20.000 baris/request,
+// halaman 10.000 aman di bawahnya dan payload-nya ±2,5 MB.
 // (secondField = null untuk tabel tanpa kolom id, mis. stock_mappings.)
-async function fetchAllRows(table, selectQuery, orderField, ascending, secondField) {
+function dedupeRowsById(rows) {
+  const seen = new Set();
+  return rows.filter(r => {
+    if (!r || r.id === undefined) return true;
+    if (seen.has(r.id)) return false;
+    seen.add(r.id);
+    return true;
+  });
+}
+
+async function fetchAllRowsSequential(table, selectQuery, orderField, ascending, secondField) {
   const PAGE_SIZE = 1000;
   const all = [];
   let offset = 0;
@@ -2270,13 +2322,53 @@ async function fetchAllRows(table, selectQuery, orderField, ascending, secondFie
     if (rows.length < PAGE_SIZE) break;
     offset += PAGE_SIZE;
   }
-  const seen = new Set();
-  return all.filter(r => {
-    if (!r || r.id === undefined) return true;
-    if (seen.has(r.id)) return false;
-    seen.add(r.id);
-    return true;
-  });
+  return dedupeRowsById(all);
+}
+
+async function fetchAllRows(table, selectQuery, orderField, ascending, secondField) {
+  const PAGE_SIZE = 10000;
+  const MAX_PARALLEL = 4;
+  try {
+    const { data: countRows, error: countError } = await supabaseClient.from(table).select('count');
+    if (countError) throw countError;
+    const total = Number(countRows && countRows[0] && countRows[0].count);
+    if (!Number.isFinite(total) || total < 0) throw new Error('Total baris ' + table + ' tidak valid');
+    if (total === 0) return [];
+
+    const offsets = [];
+    for (let offset = 0; offset < total; offset += PAGE_SIZE) offsets.push(offset);
+    const pages = new Array(offsets.length);
+    let nextPage = 0;
+    async function pageWorker() {
+      while (nextPage < offsets.length) {
+        const pageIndex = nextPage++;
+        let query = supabaseClient.from(table).select(selectQuery).order(orderField, { ascending });
+        const second = secondField === undefined ? 'id' : secondField;
+        if (second) query = query.order(second, { ascending });
+        const offset = offsets[pageIndex];
+        const { data, error } = await query.range(offset, offset + PAGE_SIZE - 1);
+        if (error) throw error;
+        pages[pageIndex] = data || [];
+      }
+    }
+    await Promise.all(
+      Array.from({ length: Math.min(MAX_PARALLEL, offsets.length) }, () => pageWorker())
+    );
+    const all = pages.flat();
+    if (all.length !== total) {
+      throw new Error('Baris ' + table + ' tidak lengkap: diterima ' + all.length + ' dari ' + total);
+    }
+    return dedupeRowsById(all);
+  } catch (e) {
+    // Gagal jaringan (offline/firewall): cara berurutan pasti gagal juga,
+    // langsung teruskan errornya agar status OFFLINE cepat muncul dan
+    // data cache yang sudah tampil tidak diganggu.
+    if (e instanceof TypeError) throw e;
+    // Tabel yang memang belum ada akan gagal juga di cara berurutan dan
+    // errornya diteruskan ke pemanggil, sama seperti sebelumnya.
+    console.warn('Tarik paralel ' + table + ' gagal, memakai cara berurutan:', e && e.message ? e.message : e);
+    return fetchAllRowsSequential(table, selectQuery, orderField, ascending, secondField);
+  }
 }
 
 async function pullData() {
@@ -2287,29 +2379,40 @@ async function pullData() {
   try {
     if (!supabaseClient) throw new Error('Supabase client belum diinisialisasi');
 
-    // 1. Tarik Data Master dari Supabase
-    // Tarik seluruh master per halaman (bukan limit 20000 sekali jalan),
-    // supaya tidak terpotong lagi saat jumlah baris melewati batas itu.
-    const dbMaster = await fetchAllRows('master_barang', '*', 'kode', true);
-
-    // 2. Tarik Data Log Transaksi dari Supabase (Ditambahkan limit tinggi & pengurutan terbaru agar data tidak hilang/terpotong!)
-    // Tarik seluruh log per halaman (bukan limit 20000 sekali jalan):
-    // inilah yang mengembalikan 1-3 Agustus yang selama ini terpotong.
-    const dbLogs = await fetchAllRows('log_transaksi', '*', 'tanggal', false);
-
-    // 3. Tarik Data Gerai dari Supabase (per halaman juga: tanpa limit,
-    // REST default hanya 1000 baris dan gerai akan terpotong di masa depan).
-    const dbGerai = await fetchAllRows('gerai', 'nama', 'nama', true);
-
-    // Mapping HO–AGEN bersifat opsional sampai SQL fitur dijalankan.
-    try {
-      data.stock_mappings = await fetchAllRows('stock_mappings', '*', 'agen_code', true, null);
-    } catch (e) { console.warn('Tabel stock_mappings belum tersedia.'); }
-
-    // 4. Tarik Data Purchase Orders dari Supabase (per halaman juga).
-    let dbPo = null;
-    try { dbPo = await fetchAllRows('purchase_orders', '*', 'tgl_order', true); }
-    catch (e) { console.warn('Tabel purchase_orders belum dibuat di Supabase, mengabaikan.'); }
+    // Semua tabel ditarik BERSAMAAN (dulu berurutan: master selesai dulu,
+    // baru log, baru gerai, dst. — itu yang membuat layar lama kosong).
+    // Kolom yang ditarik hanya yang memang dipetakan/dipakai di bawah,
+    // bukan select *: isi dan hasil tampilannya persis sama, payload-nya
+    // lebih kecil. Tabel opsional (mapping/PO/pengiriman) yang belum ada
+    // tetap diabaikan seperti sebelumnya, tanpa menggagalkan tabel lain.
+    const optionalTable = (promise, warning) => promise.catch(() => {
+      console.warn(warning);
+      return null;
+    });
+    // Setelan SMTP bersifat sensitif: hanya dibaca pada sesi Admin.
+    // Dimulai sekarang juga agar tidak menambah waktu tunggu di belakang.
+    const emailSettingsPromise = isAdmin()
+      ? Promise.resolve(supabaseClient.from('email_settings').select('*').limit(1))
+      : null;
+    const [dbMaster, dbLogs, dbGerai, dbMappings, dbPo, dbDeliveries] = await Promise.all([
+      fetchAllRows('master_barang', 'id,kode,item,status,satuan,buffer,awal,foto_barang_url', 'kode', true),
+      fetchAllRows('log_transaksi', 'id,tanggal,no_ticket,kode_item,nama_item,status_item,in,out,nama_gerai,keterangan,user,no_resi', 'tanggal', false),
+      fetchAllRows('gerai', 'nama', 'nama', true),
+      // Mapping HO–AGEN bersifat opsional sampai SQL fitur dijalankan.
+      optionalTable(
+        fetchAllRows('stock_mappings', 'agen_code,ho_code,active,updated_at', 'agen_code', true, null),
+        'Tabel stock_mappings belum tersedia.'
+      ),
+      optionalTable(
+        fetchAllRows('purchase_orders', 'id,tgl_order,no_po,nama_vendor,kode_barang,nama_barang,gudang,qty_order,due_date', 'tgl_order', true),
+        'Tabel purchase_orders belum dibuat di Supabase, mengabaikan.'
+      ),
+      optionalTable(
+        fetchAllRows('po_deliveries', 'id,no_po,tgl_masuk,no_sj,qty_masuk,keterangan,user_penerima,foto_sj_url', 'tgl_masuk', true),
+        'Tabel po_deliveries belum dibuat di Supabase, mengabaikan.'
+      )
+    ]);
+    if (dbMappings) data.stock_mappings = dbMappings;
     if (dbPo) {
       data.po = (dbPo || []).map(p => ({
         id: p.id,
@@ -2324,10 +2427,6 @@ async function pullData() {
       }));
     }
 
-    // 5. Tarik Data PO Deliveries dari Supabase (per halaman juga).
-    let dbDeliveries = null;
-    try { dbDeliveries = await fetchAllRows('po_deliveries', '*', 'tgl_masuk', true); }
-    catch (e) { console.warn('Tabel po_deliveries belum dibuat di Supabase, mengabaikan.'); }
     if (dbDeliveries) {
       data.po_deliveries = (dbDeliveries || []).map(d => ({
         id: d.id,
@@ -2374,12 +2473,9 @@ async function pullData() {
       data.gerai = dbGerai.map(g => g.nama);
     }
 
-    // 6. Setelan SMTP bersifat sensitif: hanya dibaca pada sesi Admin.
-    if (isAdmin()) try {
-      const { data: dbEmailSettings, error: emailSettingsErr } = await supabaseClient
-        .from('email_settings')
-        .select('*')
-        .limit(1);
+    // Setelan SMTP (sudah dimulai bersamaan dengan tarikan tabel di atas).
+    if (emailSettingsPromise) try {
+      const { data: dbEmailSettings, error: emailSettingsErr } = await emailSettingsPromise;
       if (dbEmailSettings && dbEmailSettings.length > 0) {
         const s = dbEmailSettings[0];
         const settingsObj = {
@@ -2400,26 +2496,28 @@ async function pullData() {
       let queue = JSON.parse(localStorage.getItem('stock_offline_queue') || '[]');
       if (queue.length > 0) {
         const beforeLen = queue.length;
+        // Set id log dibangun sekali; dulu tiap antrean memindai 32 ribu log.
+        const logIds = new Set(data.logs.map(l => l.id));
         queue = queue.filter(item => {
           if (item.action === 'bulk_append') {
             // item.row adalah rowsToSync berisi array [[id1, ...], [id2, ...]]
             const allIds = (item.row || []).map(r => r[0]);
             if (allIds.length === 0) return false;
-            const alreadySynced = allIds.every(id => data.logs.some(l => l.id === id));
+            const alreadySynced = allIds.every(id => logIds.has(id));
             return !alreadySynced;
           } else if (item.action === 'append' || item.action === 'update') {
             const id = item.targetId || (item.row && item.row[0]);
             if (!id) return false;
-            const alreadySynced = data.logs.some(l => l.id === id);
+            const alreadySynced = logIds.has(id);
             return !alreadySynced;
           } else if (item.action === 'delete' || item.action === 'bulk_delete') {
             // Jika kita menghapus data dari Supabase, dan data tersebut memang sudah tidak ada di data.logs, berarti sukses
             const ids = item.targetId || [];
             if (Array.isArray(ids)) {
-              const alreadyDeleted = ids.every(id => !data.logs.some(l => l.id === id));
+              const alreadyDeleted = ids.every(id => !logIds.has(id));
               return !alreadyDeleted;
             } else {
-              const alreadyDeleted = !data.logs.some(l => l.id === item.targetId);
+              const alreadyDeleted = !logIds.has(item.targetId);
               return !alreadyDeleted;
             }
           }
@@ -2440,9 +2538,10 @@ async function pullData() {
     data.return = stok.return;
     data.clm = stok.clm;
 
-    recalculateStok();
-    saveData();
+    // Tampilkan dulu, tulis cache belakangan saat browser santai.
+    recalculateStok(true);
     refreshAll();
+    scheduleSaveData();
     setStatus('online', 'ONLINE');
     localStorage.setItem('livestock_last_sync', new Date().toISOString());
     showToast('✅ Data & Log berhasil diambil dari Supabase!', 'success');
@@ -2457,7 +2556,7 @@ async function pullData() {
   } catch(e) {
     console.error('Supabase Pull failed, falling back to LocalStorage:', e);
     loadData();
-    recalculateStok();
+    recalculateStok(true);
     refreshAll();
     
     setStatus('offline', 'OFFLINE (LOKAL)');
@@ -6313,8 +6412,7 @@ function refreshAll() {
 }
 
 document.addEventListener('DOMContentLoaded', function() {
-  initData();
-  recalculateStok();
+  initData(); // sudah termasuk hitung ulang stok dari cache
   populateGlobalGerai();
   loadGlobalFilterState();
   document.addEventListener('keydown', e => { if (e.key === 'Escape') toggleMobileMenu(false); });
@@ -6440,10 +6538,14 @@ document.addEventListener('DOMContentLoaded', function() {
   validatePersistentSupabaseSession();
   updateOfflineStatusUI();
   loadEmailSettings();
-  
-  setTimeout(() => {
-    testGASConnection().then(() => pullData());
-  }, 1000);
+
+  // Tampilkan data cache lokal LANGSUNG (kalau ada), lalu tarik data
+  // terbaru dari cloud di belakangnya dan perbarui tampilan begitu
+  // masuk. Dulu layar menunggu jeda 1 detik + tes koneksi + seluruh
+  // tarikan selesai, baru data muncul. Status SYNCING menandakan
+  // tarikan terbaru sedang berjalan.
+  if (data.master && data.master.length > 0) refreshAll();
+  pullData();
 });
 </script>
 </body>
