@@ -419,6 +419,119 @@
   @media(max-width:420px) { .log-summary-grid { grid-template-columns:1fr; } }
 
 </style>
+
+<style>
+/* ===== UNSLOP TREAT 24 Des 2026: hitam elegan + aksen merah SiCepat =====
+   Satu identitas untuk semua menu. Warna lain hanya untuk status:
+   hijau aman/IN, kuning waspada, merah kritis/OUT/aksen. Tulisan tebal,
+   jelas, kontras tinggi. Hanya tampilan, data & logika tidak berubah. */
+:root{ --bg:#0a0a0b; --surface:#141416; --surface2:#1b1b1e; --border:#2a2a2f;
+  --text:#fafafa; --muted:#c2c2c8; --faint:#9c9ca4;
+  --red:#e31e24; --red-dark:#b91419; --green:#2fbf71; --amber:#f5a623; }
+body{ background:var(--bg) !important; color:var(--text) !important; }
+.sidebar{ background:#0e0e10 !important; border-right:1px solid var(--border) !important; }
+.brand{ border-bottom:1px solid var(--border) !important; }
+.brand h1{ color:#fff !important; font-size:17px !important; }
+.brand h1 span{ color:var(--red) !important; }
+.brand small{ color:var(--faint) !important; letter-spacing:.14em !important; }
+.dash-btn{ color:#e4e4e8 !important; background:transparent !important; border:1px solid transparent !important;
+  font-size:13px !important; font-weight:700 !important; border-radius:9px !important; padding:10px 12px !important; }
+.dash-btn:hover:not(.active){ background:var(--surface2) !important; color:#fff !important; }
+.dash-btn.active{ background:rgba(227,30,36,.14) !important; border-color:rgba(227,30,36,.5) !important; color:#fff !important; }
+.sidebar-footer{ border-top:1px solid var(--border) !important; }
+.status-box{ background:var(--surface) !important; border:1px solid var(--border) !important; color:var(--muted) !important; }
+.status{ font-weight:800 !important; letter-spacing:.06em; }
+.dot{ box-shadow:none !important; }
+.dot.online{ background:var(--green) !important; }
+.dot.offline{ background:var(--red) !important; }
+.dot.syncing{ background:var(--amber) !important; }
+.status-url{ display:none !important; }
+.profile-card{ background:var(--surface) !important; border:1px solid var(--border) !important; }
+.profile-avatar{ background:var(--red) !important; font-weight:800 !important; }
+.profile-name{ font-weight:800 !important; }
+.profile-email{ color:var(--muted) !important; font-size:11px !important; }
+.main-content{ background:var(--bg) !important; }
+.topbar{ background:var(--surface) !important; border:1px solid var(--border) !important; border-radius:12px !important; }
+.topbar-title-long{ color:#fff !important; font-size:14px !important; font-weight:800 !important; }
+.panel{ background:var(--surface) !important; border:1px solid var(--border) !important;
+  border-radius:12px !important; box-shadow:none !important; }
+.panel h3, .modal-card h3{ color:#fff !important; font-weight:800 !important; }
+.panel p{ color:var(--muted) !important; font-weight:600; }
+div[style*="linear-gradient"]{ background:var(--surface2) !important; border-color:var(--border) !important; }
+h3[style], h4[style]{ color:#fff !important; }
+.btn{ background:var(--surface2) !important; border:1px solid var(--border) !important; color:#f0f0f2 !important;
+  font-weight:700 !important; border-radius:9px !important; box-shadow:none !important; }
+.btn:hover{ background:#232327 !important; color:#fff !important; transform:none !important; }
+.btn-primary{ background:var(--red) !important; border-color:var(--red) !important; color:#fff !important; }
+.btn-primary:hover{ background:var(--red-dark) !important; border-color:var(--red-dark) !important; }
+.btn-success{ color:var(--green) !important; border-color:rgba(47,191,113,.5) !important; background:rgba(47,191,113,.08) !important; }
+.btn-danger{ color:#ff5a5f !important; border-color:rgba(227,30,36,.5) !important; background:rgba(227,30,36,.08) !important; }
+.search-box input, .local-search-input, .form-group input, .form-group select,
+.date-filter-box input, select, textarea{
+  background:#0e0e10 !important; border:1px solid var(--border) !important; color:#fff !important;
+  font-weight:600 !important; border-radius:9px !important; }
+.search-box input:focus, .local-search-input:focus, .form-group input:focus,
+.form-group select:focus, select:focus, textarea:focus{
+  outline:none !important; border-color:var(--red) !important;
+  box-shadow:0 0 0 2px rgba(227,30,36,.28) !important; }
+.form-group label{ color:var(--muted) !important; font-size:12px !important; font-weight:800 !important; }
+.kpi{ background:var(--surface) !important; border:1px solid var(--border) !important;
+  border-left:1px solid var(--border) !important; border-radius:12px !important; box-shadow:none !important; }
+.kpi:hover{ transform:none !important; border-color:#3d3d44 !important; }
+.kpi .label{ color:var(--muted) !important; font-size:11px !important; font-weight:800 !important; letter-spacing:.12em !important; }
+.kpi .value{ color:#fff !important; font-variant-numeric:tabular-nums; }
+.kpi .kpi-icon{ display:none !important; }
+.executive-clickable:hover{ transform:none !important; border-color:rgba(227,30,36,.6) !important; box-shadow:none !important; }
+.executive-clickable:focus-visible{ outline:2px solid var(--red) !important; outline-offset:3px; }
+.executive-clickable::after{ color:var(--faint) !important; font-size:11px !important; right:14px !important; bottom:10px !important; }
+.table-wrap{ background:var(--surface) !important; border:1px solid var(--border) !important;
+  border-radius:12px !important; box-shadow:none !important; max-width:100%; }
+th{ background:#0e0e10 !important; color:var(--faint) !important; font-weight:800 !important;
+  border-bottom:1px solid var(--border) !important; }
+td{ color:#ececef !important; font-weight:600; border-bottom:1px solid #1f1f23 !important; }
+tr:hover td{ background:#1b1b1e !important; color:#fff !important; }
+.badge{ font-size:11px !important; font-weight:800 !important; }
+.badge.crit{ color:#ff5a5f !important; border-color:rgba(227,30,36,.5) !important; background:rgba(227,30,36,.1) !important; }
+.badge.warn{ color:var(--amber) !important; border-color:rgba(245,166,35,.5) !important; background:rgba(245,166,35,.1) !important; }
+.badge.ok{ color:var(--green) !important; border-color:rgba(47,191,113,.5) !important; background:rgba(47,191,113,.1) !important; }
+.text-muted{ color:var(--muted) !important; }
+.modal{ background:rgba(0,0,0,.78) !important; backdrop-filter:none !important; }
+.modal-card{ background:var(--surface) !important; border:1px solid var(--border) !important;
+  border-radius:12px !important; box-shadow:0 16px 48px rgba(0,0,0,.6) !important; }
+.tab-bar{ border-bottom:1px solid var(--border) !important; }
+.tab-btn{ color:var(--muted) !important; font-weight:700 !important; }
+.tab-btn.active{ color:#fff !important; border-bottom-color:var(--red) !important; background:rgba(227,30,36,.1) !important; }
+.tab-btn:hover{ color:#fff !important; }
+.toast{ font-size:13px !important; font-weight:700 !important; border-radius:9px !important; }
+.toast.success{ background:#177245 !important; }
+.toast.error{ background:#b91419 !important; }
+.toast.info{ background:#1b1b1e !important; border:1px solid var(--border); }
+.chart-card{ background:var(--surface) !important; border:1px solid var(--border) !important;
+  border-radius:12px !important; max-width:100%; min-width:0; }
+.chart-card h4{ color:#fff !important; font-size:12px !important; font-weight:800 !important; }
+.analytics-grid{ grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)) !important; }
+.bulk-toolbar, .pagination-bar, .export-panel{ background:var(--surface) !important;
+  border:1px solid var(--border) !important; }
+.shortcut-hint{ background:var(--surface2) !important; color:var(--muted) !important; font-size:10px !important; }
+.footer{ color:var(--faint) !important; border-top:1px solid var(--border) !important; font-weight:600; }
+.pulse-dot{ box-shadow:none !important; animation:none !important; }
+.scroll::-webkit-scrollbar-track{ background:var(--surface) !important; }
+.scroll::-webkit-scrollbar-thumb{ background:#333338 !important; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+[tabindex]:focus-visible{ outline:2px solid var(--red) !important; outline-offset:2px; }
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important; }
+}
+@media(max-width:900px){
+  .sidebar{ border-right:1px solid var(--border) !important; box-shadow:18px 0 45px rgba(0,0,0,.6) !important; }
+  .kpi .label{ font-size:11px !important; }
+  th{ font-size:11px !important; }
+  .table-wrap table{ font-size:12px !important; }
+  .chart-card, .panel, .kpi{ max-width:100% !important; }
+  .executive-clickable::after{ opacity:.85 !important; }
+}
+</style>
 </head>
 <body>
 <div class="mobile-sidebar-overlay" onclick="toggleMobileMenu(false)"></div>
@@ -436,29 +549,29 @@
   <div class="sidebar-top">
     <div class="brand">
       <h1>LiveStock<span>Consumable</span></h1>
-      <small id="userStatus">🟢 LIVE STOK</small>
+      <small id="userStatus">LIVE STOK</small>
     </div>
     <div class="dash-buttons" id="dashButtons">
-      <button class="dash-btn active" data-dash="home" style="background:#7c3aed18;color:#c4b5fd;border-color:#7c3aed55;">🏠 Beranda</button>
-      <button class="dash-btn" data-dash="ho">🏢 HO</button>
-      <button class="dash-btn" data-dash="agen">🏪 AGEN</button>
-      <button class="dash-btn" data-dash="return">📦 RETURN</button>
-      <button class="dash-btn" data-dash="clm" style="color:#67e8f9;border-color:#06b6d455;">🧰 CLM</button>
-      <button class="dash-btn auth-btn" data-dash="po" style="display:none; color:#58a6ff; border-color:#58a6ff55;">📄 PO & Penerimaan</button>
-      <button class="dash-btn" data-dash="forecast" style="color:#c084fc;border-color:#7c3aed55;">🔮 Prediksi Stok</button>
-      <button class="dash-btn" data-dash="po_recommendation" style="color:#fbbf24;border-color:#f2a93b55;">🧮 Rekomendasi PO</button>
-      <button class="dash-btn" data-dash="downloads" style="background:#22c55e12; color:#4ade80; border-color:#22c55e44;">📥 Download & Rekap</button>
-      <button class="dash-btn" data-dash="grafik" style="background:#58a6ff1a; color:#58a6ff; border-color:#58a6ff44;">📈 Grafik Global</button>
-      <button class="dash-btn auth-btn" data-dash="transfer" style="display:none;">🔄 Transfer</button>
-      <button class="dash-btn auth-btn" data-dash="upload" style="display:none;">📁 Upload</button>
-      <button class="dash-btn auth-btn" data-dash="opname" style="display:none;">📊 Opname</button>
-      <button class="dash-btn auth-btn" data-dash="master" style="display:none;">⚙️ Master</button>
-      <button class="dash-btn auth-btn" data-dash="backup" style="display:none;color:#4ade80;border-color:#22c55e55;">🛡️ Backup & Pemulihan</button>
-      <button class="dash-btn auth-btn" data-dash="system_status" style="display:none;color:#67e8f9;border-color:#06b6d455;">🩺 Status Sistem</button>
-      <button class="dash-btn auth-btn" data-dash="gerai" style="display:none; color:#3fb950; border-color:#3fb95055;" data-dash-target="gerai">🏪 Gerai</button>
-      <button class="dash-btn auth-btn" data-dash="audit" style="display:none; color:#ba75ff; border-color:#ba75ff55;" data-dash-target="audit">🔍 Audit Log</button>
-      <button class="dash-btn auth-btn" data-dash="input" style="display:none;">➕ Transaksi manual <span class="shortcut-hint">Ctrl+I</span></button>
-      <button class="dash-btn" data-dash="users" style="display:none; background:#ba75ff22; color:#ba75ff; border-color:#ba75ff;">👤 Users</button>
+      <button class="dash-btn active" data-dash="home" style="background:#7c3aed18;color:#c4b5fd;border-color:#7c3aed55;">Beranda</button>
+      <button class="dash-btn" data-dash="ho">HO</button>
+      <button class="dash-btn" data-dash="agen">AGEN</button>
+      <button class="dash-btn" data-dash="return">RETURN</button>
+      <button class="dash-btn" data-dash="clm" style="color:#67e8f9;border-color:#06b6d455;">CLM</button>
+      <button class="dash-btn auth-btn" data-dash="po" style="display:none; color:#58a6ff; border-color:#58a6ff55;">PO & Penerimaan</button>
+      <button class="dash-btn" data-dash="forecast" style="color:#c084fc;border-color:#7c3aed55;">Prediksi Stok</button>
+      <button class="dash-btn" data-dash="po_recommendation" style="color:#fbbf24;border-color:#f2a93b55;">Rekomendasi PO</button>
+      <button class="dash-btn" data-dash="downloads" style="background:#22c55e12; color:#4ade80; border-color:#22c55e44;">Download & Rekap</button>
+      <button class="dash-btn" data-dash="grafik" style="background:#58a6ff1a; color:#58a6ff; border-color:#58a6ff44;">Grafik Global</button>
+      <button class="dash-btn auth-btn" data-dash="transfer" style="display:none;">Transfer</button>
+      <button class="dash-btn auth-btn" data-dash="upload" style="display:none;">Upload</button>
+      <button class="dash-btn auth-btn" data-dash="opname" style="display:none;">Opname</button>
+      <button class="dash-btn auth-btn" data-dash="master" style="display:none;">Master</button>
+      <button class="dash-btn auth-btn" data-dash="backup" style="display:none;color:#4ade80;border-color:#22c55e55;">Backup & Pemulihan</button>
+      <button class="dash-btn auth-btn" data-dash="system_status" style="display:none;color:#67e8f9;border-color:#06b6d455;">Status Sistem</button>
+      <button class="dash-btn auth-btn" data-dash="gerai" style="display:none; color:#3fb950; border-color:#3fb95055;" data-dash-target="gerai">Gerai</button>
+      <button class="dash-btn auth-btn" data-dash="audit" style="display:none; color:#ba75ff; border-color:#ba75ff55;" data-dash-target="audit">Audit Log</button>
+      <button class="dash-btn auth-btn" data-dash="input" style="display:none;">Transaksi manual <span class="shortcut-hint">Ctrl+I</span></button>
+      <button class="dash-btn" data-dash="users" style="display:none; background:#ba75ff22; color:#ba75ff; border-color:#ba75ff;">Users</button>
     </div>
   </div>
   
@@ -474,17 +587,17 @@
     <!-- OFFLINE QUEUE BOX -->
     <div class="status-box" id="offlineQueueBox" style="display:none; flex-direction:column; gap:6px; border-color:#f2a93b; background:#f2a93b1a; padding:8px; border-radius:6px; margin-top:4px;">
       <span style="font-size:11px; font-weight:bold; color:#f2a93b; display:flex; align-items:center; justify-content:space-between; width:100%;">
-        <span>⚠️ Antrean Lokal (Offline)</span>
+        <span>Antrean Lokal (Offline)</span>
         <span id="offlineQueueCount" class="badge warn" style="padding:1px 5px; font-size:9px; border-radius:4px;">0</span>
       </span>
       <div id="offlineQueueDetail" style="width:100%;font-size:9px;color:#c9b8e8;line-height:1.35;word-break:break-word;"></div>
       <div style="display: flex; gap: 6px; width: 100%;">
-        <button class="btn btn-primary" style="padding:3px 6px; font-size:10px; flex: 1; font-weight:600; background:#f2a93b; color:#000;" onclick="syncOfflineQueue()">🔄 Sinkron</button>
-        <button class="btn btn-danger" style="padding:3px 6px; font-size:10px; flex: 1; font-weight:600; background:#ff4a4d1a; border-color:#ff4a4d33; color:#ff4a4d;" onclick="clearOfflineQueue()">🗑️ Kosongkan</button>
+        <button class="btn btn-primary" style="padding:3px 6px; font-size:10px; flex: 1; font-weight:600; background:#f2a93b; color:#000;" onclick="syncOfflineQueue()">Sinkron</button>
+        <button class="btn btn-danger" style="padding:3px 6px; font-size:10px; flex: 1; font-weight:600; background:#ff4a4d1a; border-color:#ff4a4d33; color:#ff4a4d;" onclick="clearOfflineQueue()">Kosongkan</button>
       </div>
     </div>
 
-    <button class="btn btn-primary" onclick="showLogin()" id="loginBtn" style="width:100%;">🔐 Login</button>
+    <button class="btn btn-primary" onclick="showLogin()" id="loginBtn" style="width:100%;">Login</button>
     <button class="btn btn-danger" onclick="logout()" id="logoutBtn" style="display:none; width:100%;">Logout</button>
     
     <!-- PROFILE CARD (GUDANGKU STYLE) -->
@@ -507,7 +620,7 @@
       <span class="topbar-title-long" style="font-size: 13px; font-weight: bold; color: #f2a93b;">Control Room & Analytics</span>
     </div>
     <div class="search-box">
-      <input id="globalSearch" placeholder="Cari global..." autocomplete="off">
+      <input aria-label="Cari global" id="globalSearch" placeholder="Cari global..." autocomplete="off">
     </div>
   </div>
 
@@ -520,12 +633,12 @@
     <!-- STATUS SISTEM & PENGUJIAN NON-DESTRUKTIF -->
     <div class="panel hidden" id="panelSystemStatus">
       <div style="background:linear-gradient(135deg,rgba(6,182,212,.16),rgba(124,58,237,.12));border:1px solid #06b6d455;border-radius:16px;padding:20px;margin-bottom:14px;">
-        <h3 style="margin:0 0 5px;color:#67e8f9;">🩺 Status Sistem & Pengujian</h3>
+        <h3 style="margin:0 0 5px;color:#67e8f9;">Status Sistem & Pengujian</h3>
         <p style="margin:0;color:#a29dbd;font-size:12px;">Pemeriksaan koneksi, integritas data, antrean offline, email, cron, dan status Supabase Auth. Semua pengujian bersifat baca-saja.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
         <button class="btn btn-primary" id="runDiagnosticsBtn" onclick="runSystemDiagnostics()">▶ Jalankan Pemeriksaan</button>
-        <button class="btn btn-success" onclick="downloadDiagnosticsReport()">📥 Download Laporan</button>
+        <button class="btn btn-success" onclick="downloadDiagnosticsReport()">Download Laporan</button>
         <span id="diagnosticLastRun" style="font-size:10px;color:#8b86a7;align-self:center;">Belum diperiksa</span>
       </div>
       <div id="systemDiagnosticsContent"><div style="padding:20px;text-align:center;color:#8b86a7;">Klik “Jalankan Pemeriksaan” untuk memulai.</div></div>
@@ -539,13 +652,13 @@
     <!-- PREDIKSI STOK HABIS 30 HARI -->
     <div class="panel hidden" id="panelForecast">
       <div style="background:linear-gradient(135deg,rgba(124,58,237,.20),rgba(6,182,212,.10));border:1px solid #7c3aed55;border-radius:16px;padding:20px;margin-bottom:14px;">
-        <h3 style="margin:0 0 5px;">🔮 Prediksi Stok Habis</h3>
+        <h3 style="margin:0 0 5px;">Prediksi Stok Habis</h3>
         <p style="margin:0;color:#a29dbd;font-size:12px;">Estimasi berdasarkan rata-rata transaksi OUT selama 30 hari terakhir. Hasil prediksi bersifat rekomendasi dan tidak mengubah stok.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
         <select id="forecastWarehouse" onchange="renderForecastDashboard()" style="max-width:170px;"><option value="ALL">Semua Gudang</option><option value="HO">HO</option><option value="AGEN">AGEN</option><option value="RETURN">RETURN</option><option value="CLM">CLM</option></select>
         <select id="forecastRisk" onchange="renderForecastDashboard()" style="max-width:190px;"><option value="ALL">Semua Prediksi</option><option value="URGENT">≤ 7 hari</option><option value="SOON">8–30 hari</option><option value="NO_USAGE">Tanpa pengeluaran</option></select>
-        <button class="btn btn-success" onclick="exportForecastExcel()">📥 Download Prediksi</button>
+        <button class="btn btn-success" onclick="exportForecastExcel()">Download Prediksi</button>
       </div>
       <div id="forecastSummary"></div><div id="forecastTable"></div>
     </div>
@@ -553,12 +666,12 @@
     <!-- REKOMENDASI PO OTOMATIS -->
     <div class="panel hidden" id="panelPoRecommendation">
       <div style="background:linear-gradient(135deg,rgba(242,169,59,.16),rgba(124,58,237,.10));border:1px solid #f2a93b55;border-radius:16px;padding:20px;margin-bottom:14px;">
-        <h3 style="margin:0 0 5px;">🧮 Rekomendasi PO Otomatis</h3>
+        <h3 style="margin:0 0 5px;">Rekomendasi PO Otomatis</h3>
         <p style="margin:0;color:#a29dbd;font-size:12px;">Rekomendasi QTY untuk memenuhi kebutuhan 30 hari ditambah buffer. Tidak membuat PO secara otomatis sehingga proses PO lama tetap aman.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
         <select id="poRecWarehouse" onchange="renderPoRecommendation()" style="max-width:170px;"><option value="ALL">Semua Gudang</option><option value="HO">HO</option><option value="AGEN">AGEN</option><option value="RETURN">RETURN</option><option value="CLM">CLM</option></select>
-        <button class="btn btn-success" onclick="exportPoRecommendation()">📥 Download Rekomendasi PO</button>
+        <button class="btn btn-success" onclick="exportPoRecommendation()">Download Rekomendasi PO</button>
       </div>
       <div id="poRecommendationContent"></div>
     </div>
@@ -566,16 +679,16 @@
     <!-- BACKUP & PEMULIHAN -->
     <div class="panel hidden" id="panelBackup">
       <div style="background:linear-gradient(135deg,rgba(34,197,94,.14),rgba(6,182,212,.08));border:1px solid #22c55e44;border-radius:16px;padding:20px;margin-bottom:14px;">
-        <h3 style="margin:0 0 5px;">🛡️ Backup & Pemulihan Data</h3>
+        <h3 style="margin:0 0 5px;">Backup & Pemulihan Data</h3>
         <p style="margin:0;color:#a29dbd;font-size:12px;">Backup tidak mengubah data. Pemulihan memakai preview, konfirmasi admin, dan hanya menggabungkan data berdasarkan ID—tidak menghapus data yang sudah ada.</p>
       </div>
       <div class="analytics-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
         <div class="chart-card" style="align-items:flex-start;min-height:170px;">
-          <h4>📤 Buat Backup</h4><p style="font-size:11px;color:#8b86a7;">Simpan seluruh master, log, gerai, PO, penerimaan, dan audit.</p>
+          <h4>Buat Backup</h4><p style="font-size:11px;color:#8b86a7;">Simpan seluruh master, log, gerai, PO, penerimaan, dan audit.</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;"><button class="btn btn-success" onclick="downloadBackupJSON()">JSON Lengkap</button><button class="btn btn-primary" onclick="downloadBackupExcel()">Excel Multi-Sheet</button></div>
         </div>
         <div class="chart-card" style="align-items:flex-start;min-height:170px;">
-          <h4>📥 Preview Pemulihan</h4><p style="font-size:11px;color:#8b86a7;">Pilih backup JSON dari sistem ini. Data belum berubah sebelum dikonfirmasi.</p>
+          <h4>Preview Pemulihan</h4><p style="font-size:11px;color:#8b86a7;">Pilih backup JSON dari sistem ini. Data belum berubah sebelum dikonfirmasi.</p>
           <input type="file" id="restoreBackupFile" accept=".json" onchange="previewRestoreBackup()" style="margin-top:8px;">
           <div id="restorePreview" style="width:100%;margin-top:10px;"></div>
         </div>
@@ -584,25 +697,25 @@
 
     <!-- PANEL GRAFIK KHUSUS TERPISAH -->
     <div class="panel hidden" id="panelGrafik">
-      <h3>📈 Dashboard Grafik & Analitik Global</h3>
+      <h3>Dashboard Grafik & Analitik Global</h3>
       <p>Visualisasi terpusat seluruh stok gudang (HO, AGEN, RETURN, CLM), tren transaksi harian, dan produk teratas secara global.</p>
       
       <div class="analytics-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 14px;">
         <div class="chart-card">
-          <h4>🚨 Total Stok per Gudang (Hanya Kritis & Waspada)</h4>
+          <h4>Total Stok per Gudang (Hanya Kritis & Waspada)</h4>
           <div class="chart-container" style="height: 180px;">
             <canvas id="grafikGlobalStockWarehouse"></canvas>
           </div>
         </div>
         <div class="chart-card">
-          <h4>📅 Tren Transaksi Harian (Hanya Kritis & Waspada)</h4>
+          <h4>Tren Transaksi Harian (Hanya Kritis & Waspada)</h4>
           <div class="chart-container" style="height: 180px;">
             <canvas id="grafikGlobalDailyTrx"></canvas>
           </div>
         </div>
         <div class="chart-card" style="align-items: stretch; overflow: hidden;">
           <h4 style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
-            <span>🚨 Daftar Barang Kritis & Waspada (Global)</span>
+            <span>Daftar Barang Kritis & Waspada (Global)</span>
             <span class="badge crit" id="globalRiskCount" style="padding: 1px 6px; font-size: 10px; border-radius: 4px;">0</span>
           </h4>
           <div class="scroll" style="max-height: 180px; overflow-y: auto; margin-top: 8px; border-radius: 8px; border: 1px solid #23203f;">
@@ -628,7 +741,7 @@
           </div>
         </div>
         <div class="chart-card" style="grid-column: 1 / -1;">
-          <h4>🔥 Top 10 Produk Kritis & Waspada (Pergerakan Terbanyak)</h4>
+          <h4>Top 10 Produk Kritis & Waspada (Pergerakan Terbanyak)</h4>
           <div class="chart-container" style="height: 220px;">
             <canvas id="grafikGlobalTopProducts"></canvas>
           </div>
@@ -638,14 +751,14 @@
 
     <!-- PANEL PO & PENERIMAAN VENDOR -->
     <div class="panel hidden" id="panelPO">
-      <h3>📄 Purchase Order (PO) & Penerimaan Barang Parsial Vendor</h3>
+      <h3>Purchase Order (PO) & Penerimaan Barang Parsial Vendor</h3>
       <p>Kelola pesanan pembelian barang ke vendor, lacak pengiriman sebagian (parsial), sisa kiriman, dan bukti surat jalan secara otomatis.</p>
       
       <div class="tab-bar" style="margin-top: 14px; margin-bottom: 14px;">
-        <button class="tab-btn active" id="tabPoList" onclick="switchPoTab('list')">📋 Daftar PO Outstanding</button>
-        <button class="tab-btn" id="tabPoCreate" onclick="switchPoTab('create')">➕ Buat PO Baru</button>
-        <button class="tab-btn" id="tabPoDelivery" onclick="switchPoTab('delivery')">🚚 Terima Barang Parsial</button>
-        <button class="tab-btn" id="tabPoHistory" onclick="switchPoTab('history')">📝 Riwayat Penerimaan SJ</button>
+        <button class="tab-btn active" id="tabPoList" onclick="switchPoTab('list')">Daftar PO Outstanding</button>
+        <button class="tab-btn" id="tabPoCreate" onclick="switchPoTab('create')">Buat PO Baru</button>
+        <button class="tab-btn" id="tabPoDelivery" onclick="switchPoTab('delivery')">Terima Barang Parsial</button>
+        <button class="tab-btn" id="tabPoHistory" onclick="switchPoTab('history')">Riwayat Penerimaan SJ</button>
       </div>
 
       <!-- TAB 1: DAFTAR PO OUTSTANDING -->
@@ -678,16 +791,16 @@
       <div class="po-sub-tab hidden" id="poTabCreate">
         <div class="form-grid">
           <div class="form-group"><label>Tanggal Order</label><input type="date" id="poTglOrder"></div>
-          <div class="form-group"><label>No PO</label><input type="text" id="poNoPo" placeholder="Contoh: 3100012249" autocomplete="off"></div>
-          <div class="form-group"><label>Nama Vendor</label><input type="text" id="poVendor" placeholder="Contoh: PT PIALA KEMAS AGUNG" autocomplete="off"></div>
-          <div class="form-group"><label>Pilih Barang</label><input type="text" id="poItem" list="dlAllItems" placeholder="🔍 Cari barang..." autocomplete="off"></div>
+          <div class="form-group"><label>No PO</label><input aria-label="Contoh: 3100012249" type="text" id="poNoPo" placeholder="Contoh: 3100012249" autocomplete="off"></div>
+          <div class="form-group"><label>Nama Vendor</label><input aria-label="Contoh: PT PIALA KEMAS AGUNG" type="text" id="poVendor" placeholder="Contoh: PT PIALA KEMAS AGUNG" autocomplete="off"></div>
+          <div class="form-group"><label>Pilih Barang</label><input aria-label="Cari barang" type="text" id="poItem" list="dlAllItems" placeholder="Cari barang..." autocomplete="off"></div>
           <div class="form-group"><label>Tujuan Gudang</label>
             <select id="poGudang">
               <option value="HO">HO</option>
               <option value="AGEN">AGEN</option>
             </select>
           </div>
-          <div class="form-group"><label>QTY Order</label><input type="number" id="poQtyOrder" min="1" placeholder="0" autocomplete="off"></div>
+          <div class="form-group"><label>QTY Order</label><input aria-label="0" type="number" id="poQtyOrder" min="1" placeholder="0" autocomplete="off"></div>
           <div class="form-group"><label>Due Date (Batas Kirim)</label><input type="date" id="poDueDate"></div>
           <div class="form-group" style="justify-content: flex-end;"><button class="btn btn-primary" onclick="submitNewPo()">Simpan PO Baru</button></div>
         </div>
@@ -700,16 +813,16 @@
             <select id="poDeliverySelectPo" onchange="onPoSelectChange()"></select>
           </div>
           <div class="form-group"><label>Tanggal Penerimaan</label><input type="date" id="poDeliveryTgl"></div>
-          <div class="form-group"><label>No Surat Jalan (SJ)</label><input type="text" id="poDeliveryNoSj" placeholder="Contoh: SJ-99882" autocomplete="off"></div>
-          <div class="form-group"><label>QTY Masuk (Parsial)</label><input type="number" id="poDeliveryQty" min="1" placeholder="0" autocomplete="off"></div>
-          <div class="form-group" style="grid-column: span 2;"><label>📷 Unggah Foto Surat Jalan (Bukti Fisik)</label><input type="file" id="poDeliveryFile" accept="image/*,application/pdf"></div>
-          <div class="form-group" style="grid-column: span 2;"><label>Keterangan Penerimaan</label><input type="text" id="poDeliveryKet" placeholder="Keterangan tambahan (misal: Sisa kiriman menyusul)" autocomplete="off"></div>
+          <div class="form-group"><label>No Surat Jalan (SJ)</label><input aria-label="Contoh: SJ-99882" type="text" id="poDeliveryNoSj" placeholder="Contoh: SJ-99882" autocomplete="off"></div>
+          <div class="form-group"><label>QTY Masuk (Parsial)</label><input aria-label="0" type="number" id="poDeliveryQty" min="1" placeholder="0" autocomplete="off"></div>
+          <div class="form-group" style="grid-column: span 2;"><label>Unggah Foto Surat Jalan (Bukti Fisik)</label><input type="file" id="poDeliveryFile" accept="image/*,application/pdf"></div>
+          <div class="form-group" style="grid-column: span 2;"><label>Keterangan Penerimaan</label><input aria-label="Keterangan tambahan (misal: Sisa kiriman menyusul)" type="text" id="poDeliveryKet" placeholder="Keterangan tambahan (misal: Sisa kiriman menyusul)" autocomplete="off"></div>
           <div class="form-group" style="justify-content: flex-end;"><button class="btn btn-primary" onclick="submitPoDelivery()">Proses Penerimaan</button></div>
         </div>
         
         <!-- PO Info Box -->
         <div class="status-box" id="poInfoBox" style="margin-top: 15px; display: none; background: #21262d; border-color: #30363d; padding: 12px; flex-direction: column; gap: 4px; align-items: flex-start; border-radius: 6px;">
-          <h4 style="font-size: 12px; color: #f2a93b; font-weight: bold; margin-bottom: 4px;">📋 Informasi Outstanding PO Seleksi:</h4>
+          <h4 style="font-size: 12px; color: #f2a93b; font-weight: bold; margin-bottom: 4px;">Informasi Outstanding PO Seleksi:</h4>
           <span style="font-size:11px; color:#c9d1d9;" id="poInfoVendor">Vendor: -</span>
           <span style="font-size:11px; color:#c9d1d9;" id="poInfoBarang">Barang: -</span>
           <span style="font-size:11px; color:#c9d1d9;" id="poInfoQtyOrder">Total QTY Order: 0</span>
@@ -748,40 +861,40 @@
 
     <!-- PANEL GERAI TERPUSAT -->
     <div class="panel hidden" id="panelGerai">
-      <h3>🏪 Manajemen Gerai / Cabang Terpusat</h3>
+      <h3>Manajemen Gerai / Cabang Terpusat</h3>
       <div class="form-grid" style="margin-bottom: 12px;">
-        <div class="form-group"><label>Nama Gerai / Cabang</label><input type="text" id="newGeraiNama" placeholder="Contoh: Gerai Utama / Cabang BSD"></div>
-        <div class="form-group"><label>Lokasi / Keterangan</label><input type="text" id="newGeraiLokasi" placeholder="Lokasi gerai"></div>
+        <div class="form-group"><label>Nama Gerai / Cabang</label><input aria-label="Contoh: Gerai Utama / Cabang BSD" type="text" id="newGeraiNama" placeholder="Contoh: Gerai Utama / Cabang BSD"></div>
+        <div class="form-group"><label>Lokasi / Keterangan</label><input aria-label="Lokasi gerai" type="text" id="newGeraiLokasi" placeholder="Lokasi gerai"></div>
         <div class="form-group" style="justify-content: flex-end;"><button class="btn btn-primary" onclick="saveGerai()">Tambah Gerai</button></div>
       </div>
     </div>
 
     <!-- PANEL AUDIT TRAIL LOG -->
     <div class="panel hidden" id="panelAudit">
-      <h3>🔍 Riwayat Audit (Audit Trail Log)</h3>
+      <h3>Riwayat Audit (Audit Trail Log)</h3>
       <p>Catatan riwayat perubahan master barang, penghapusan, dan aktivitas penting untuk keamanan dan akuntabilitas staf.</p>
     </div>
 
     <div class="panel hidden" id="panelTransfer">
-      <h3>🔄 Transfer Stok Antar Gudang</h3>
+      <h3>Transfer Stok Antar Gudang</h3>
       <div class="form-grid">
         <div class="form-group"><label>Tanggal</label><input type="date" id="trfTgl"></div>
-        <div class="form-group"><label>No Ticket</label><input type="text" id="trfTicket" placeholder="TRF-001" autocomplete="off"></div>
+        <div class="form-group"><label>No Ticket</label><input aria-label="TRF-001" type="text" id="trfTicket" placeholder="TRF-001" autocomplete="off"></div>
         <div class="form-group"><label>Arah</label>
           <select id="trfArah">
             <option value="HO_AGEN">HO → AGEN</option>
             <option value="AGEN_HO">AGEN → HO</option>
           </select>
         </div>
-        <div class="form-group"><label>QTY</label><input type="number" id="trfQty" min="1" placeholder="0" autocomplete="off"></div>
-        <div class="form-group"><label>Item HO</label><input type="text" id="trfHoItem" list="dlHoItems" placeholder="🔍 Ketik cari item HO..." autocomplete="off"></div>
-        <div class="form-group"><label>Item AGEN</label><input type="text" id="trfAgenItem" list="dlAgenItems" placeholder="🔍 Ketik cari item AGEN..." autocomplete="off"></div>
-        <div class="form-group" style="grid-column:span 2;"><label>Keterangan</label><input type="text" id="trfKet" placeholder="Keterangan" autocomplete="off"></div>
+        <div class="form-group"><label>QTY</label><input aria-label="0" type="number" id="trfQty" min="1" placeholder="0" autocomplete="off"></div>
+        <div class="form-group"><label>Item HO</label><input aria-label="Ketik cari item HO" type="text" id="trfHoItem" list="dlHoItems" placeholder="Ketik cari item HO..." autocomplete="off"></div>
+        <div class="form-group"><label>Item AGEN</label><input aria-label="Ketik cari item AGEN" type="text" id="trfAgenItem" list="dlAgenItems" placeholder="Ketik cari item AGEN..." autocomplete="off"></div>
+        <div class="form-group" style="grid-column:span 2;"><label>Keterangan</label><input aria-label="Keterangan" type="text" id="trfKet" placeholder="Keterangan" autocomplete="off"></div>
         <div class="form-group"><button class="btn btn-primary" onclick="processTransfer()">Proses Transfer</button></div>
       </div>
       <div id="stockMappingSection" style="margin-top:18px;padding-top:15px;border-top:1px dashed #302852;">
         <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
-          <div><b style="font-size:12px;color:#c4b5fd;">🔗 Mapping Auto Transfer HO → AGEN</b><div style="font-size:10px;color:#8b86a7;margin-top:3px;">Ketika OUT membuat stok AGEN minus, sistem mengambil stok HO sebatas stok yang tersedia.</div></div>
+          <div><b style="font-size:12px;color:#c4b5fd;">Mapping Auto Transfer HO → AGEN</b><div style="font-size:10px;color:#8b86a7;margin-top:3px;">Ketika OUT membuat stok AGEN minus, sistem mengambil stok HO sebatas stok yang tersedia.</div></div>
           <span class="badge ok">AUTO TRANSFER AKTIF</span>
         </div>
         <div class="form-grid" style="margin-bottom:10px;">
@@ -794,12 +907,12 @@
     </div>
 
     <div class="panel hidden" id="panelUpload">
-      <h3>📁 Modul Sinkronisasi & Impor Massal</h3>
+      <h3>Modul Sinkronisasi & Impor Massal</h3>
       <p>Pilih jenis impor data di bawah ini untuk memproses data secara massal dan otomatis.</p>
       
       <div class="tab-bar" style="margin-top: 10px; margin-bottom: 14px;">
-        <button class="tab-btn active" id="tabUploadTrx" onclick="switchUploadTab('trx')">📁 Upload Transaksi Baru</button>
-        <button class="tab-btn" id="tabUploadResi" onclick="switchUploadTab('resi')">🚚 Sinkronisasi No Resi Otomatis</button>
+        <button class="tab-btn active" id="tabUploadTrx" onclick="switchUploadTab('trx')">Upload Transaksi Baru</button>
+        <button class="tab-btn" id="tabUploadResi" onclick="switchUploadTab('resi')">Sinkronisasi No Resi Otomatis</button>
       </div>
 
       <!-- KATEGORI 1: UPLOAD TRANSAKSI BARU -->
@@ -807,20 +920,20 @@
         <p>Format Kolom Excel: Tanggal | Ticket (boleh kosong, dibuat otomatis) | Kode | Jenis(in/out) | QTY | Gerai | Keterangan</p>
         <div class="flex" style="margin-top: 10px;">
           <label class="btn" style="cursor:pointer;">
-            📂 Pilih File Excel/CSV/TXT
+            Pilih File Excel/CSV/TXT
             <input type="file" id="fileUpload" accept=".xlsx,.xls,.csv,.txt" style="display:none;">
           </label>
           <span id="fileName">Belum ada file</span>
-          <button class="btn btn-primary" onclick="previewBulkUpload()">🔍 Preview & Validasi</button>
+          <button class="btn btn-primary" onclick="previewBulkUpload()">Preview & Validasi</button>
         </div>
         <div id="bulkPreviewBox" class="hidden" style="margin-top:12px;"></div>
       </div>
 
       <!-- ALAT PEMELIHARAAN DATABASE (CLEAN-UP) -->
       <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #30363d;">
-        <span style="font-size: 11px; font-weight: bold; color: #ff6b6b; text-transform: uppercase; letter-spacing: 0.8px;">⚙️ Pemeliharaan Database (Admin):</span>
+        <span style="font-size: 11px; font-weight: bold; color: #ff6b6b; text-transform: uppercase; letter-spacing: 0.8px;">Pemeliharaan Database (Admin):</span>
         <p style="font-size: 12px; color: #8b949e; margin-top: 4px; margin-bottom: 8px;">Ditemukan input ganda akibat proses upload lama? Gunakan tombol di bawah untuk mendeteksi dan menghapus semua baris duplikat secara otomatis dari cloud Supabase.</p>
-        <button class="btn btn-danger" style="padding: 6px 12px; font-size: 12px;" onclick="cleanDuplicateLogs()">🗑️ Bersihkan Seluruh Transaksi Ganda (Duplikat)</button>
+        <button class="btn btn-danger" style="padding: 6px 12px; font-size: 12px;" onclick="cleanDuplicateLogs()">Bersihkan Seluruh Transaksi Ganda (Duplikat)</button>
       </div>
 
       <!-- KATEGORI 2: SINKRONISASI NO RESI OTOMATIS -->
@@ -828,28 +941,28 @@
         <p>Unggah file laporan resi kantor (format CSV/Excel) untuk mencocokkan nomor tiket & nama barang secara otomatis dan menyuntikkan Nomor Resi langsung ke log transaksi tanpa perlu ketik 1 per 1.</p>
         <div class="flex" style="margin-top: 10px;">
           <label class="btn" style="cursor:pointer;">
-            📂 Pilih File Resi (CSV/Excel)
+            Pilih File Resi (CSV/Excel)
             <input type="file" id="fileResiUpload" accept=".csv,.xlsx" style="display:none;" onchange="onResiFileSelect()">
           </label>
           <span id="fileResiName">Belum ada file dipilih</span>
-          <button class="btn btn-primary" onclick="processResiSync()">🚚 Jalankan Sinkronisasi Resi</button>
+          <button class="btn btn-primary" onclick="processResiSync()">Jalankan Sinkronisasi Resi</button>
         </div>
       </div>
     </div>
 
     <div class="panel hidden" id="panelOpname">
-      <h3>📊 Stok Opname</h3>
+      <h3>Stok Opname</h3>
       <div class="form-grid">
         <div class="form-group"><label>Tanggal</label><input type="date" id="opnTgl"></div>
-        <div class="form-group" style="grid-column:span 2;"><label>Pilih Barang</label><input type="text" id="opnItem" list="dlAllItems" placeholder="🔍 Ketik cari kode / nama barang..."></div>
-        <div class="form-group"><label>Stok Fisik</label><input type="number" id="opnFisik" min="0" placeholder="0"></div>
-        <div class="form-group" style="grid-column:span 2;"><label>Catatan</label><input type="text" id="opnKet" placeholder="Catatan opname"></div>
+        <div class="form-group" style="grid-column:span 2;"><label>Pilih Barang</label><input aria-label="Ketik cari kode / nama barang" type="text" id="opnItem" list="dlAllItems" placeholder="Ketik cari kode / nama barang..."></div>
+        <div class="form-group"><label>Stok Fisik</label><input aria-label="0" type="number" id="opnFisik" min="0" placeholder="0"></div>
+        <div class="form-group" style="grid-column:span 2;"><label>Catatan</label><input aria-label="Catatan opname" type="text" id="opnKet" placeholder="Catatan opname"></div>
         <div class="form-group"><button class="btn btn-primary" onclick="processOpname()">Simpan Opname</button></div>
       </div>
     </div>
 
     <div class="panel hidden" id="panelMaster">
-      <h3>⚙️ Tambah Item Baru</h3>
+      <h3>Tambah Item Baru</h3>
       <div class="form-grid">
         <div class="form-group"><label>Status</label>
           <select id="mStatus">
@@ -858,48 +971,48 @@
             <option value="RETURN">RETURN</option><option value="CLM">CLM</option>
           </select>
         </div>
-        <div class="form-group"><label>Kode</label><input type="text" id="mKode" placeholder="KODE_ITEM"></div>
-        <div class="form-group" style="grid-column:span 2;"><label>Nama</label><input type="text" id="mNama" placeholder="Nama Barang"></div>
+        <div class="form-group"><label>Kode</label><input aria-label="KODE_ITEM" type="text" id="mKode" placeholder="KODE_ITEM"></div>
+        <div class="form-group" style="grid-column:span 2;"><label>Nama</label><input aria-label="Nama Barang" type="text" id="mNama" placeholder="Nama Barang"></div>
         <div class="form-group"><label>Satuan</label><input type="text" id="mSatuan" value="PCS"></div>
         <div class="form-group"><label>Buffer</label><input type="number" id="mBuffer" value="0"></div>
         <div class="form-group"><label>Stok Awal</label><input type="number" id="mAwal" value="0"></div>
-        <div class="form-group" style="grid-column: span 2;"><label>📷 Unggah Foto Contoh Barang</label><input type="file" id="mFile" accept="image/*"></div>
+        <div class="form-group" style="grid-column: span 2;"><label>Unggah Foto Contoh Barang</label><input type="file" id="mFile" accept="image/*"></div>
         <div class="form-group" style="justify-content: flex-end; align-items: flex-end; margin-top: 18px;"><button class="btn btn-primary" style="width: 100%;" onclick="saveMaster()">Simpan Item</button></div>
       </div>
     </div>
 
     <div class="panel hidden" id="panelInput">
-      <h3>➕ Input Transaksi Harian</h3>
+      <h3>Input Transaksi Harian</h3>
       <div class="form-grid">
         <div class="form-group"><label>Tanggal</label><input type="date" id="inTgl"></div>
-        <div class="form-group"><label>Ticket</label><input type="text" id="inTicket" placeholder="HT-001" autocomplete="off"></div>
-        <div class="form-group" style="grid-column:span 2;"><label>Barang</label><input type="text" id="inItem" list="dlAllItems" placeholder="🔍 Ketik cari kode / nama barang..." autocomplete="off"></div>
+        <div class="form-group"><label>Ticket</label><input aria-label="HT-001" type="text" id="inTicket" placeholder="HT-001" autocomplete="off"></div>
+        <div class="form-group" style="grid-column:span 2;"><label>Barang</label><input aria-label="Ketik cari kode / nama barang" type="text" id="inItem" list="dlAllItems" placeholder="Ketik cari kode / nama barang..." autocomplete="off"></div>
         <div class="form-group"><label>Jenis</label>
           <select id="inJenis">
             <option value="in">IN</option>
             <option value="out">OUT</option>
           </select>
         </div>
-        <div class="form-group"><label>QTY</label><input type="number" id="inQty" min="1" placeholder="0" autocomplete="off"></div>
-        <div class="form-group"><label>Gerai (Cabang)</label><input type="text" id="inGerai" list="dlGerai" placeholder="🔍 Cari / ketik gerai..." autocomplete="off"></div>
-        <div class="form-group" style="grid-column: span 2;"><label>Keterangan</label><input type="text" id="inKet" placeholder="Keterangan tambahan..." autocomplete="off"></div>
+        <div class="form-group"><label>QTY</label><input aria-label="0" type="number" id="inQty" min="1" placeholder="0" autocomplete="off"></div>
+        <div class="form-group"><label>Gerai (Cabang)</label><input aria-label="Cari / ketik gerai" type="text" id="inGerai" list="dlGerai" placeholder="Cari / ketik gerai..." autocomplete="off"></div>
+        <div class="form-group" style="grid-column: span 2;"><label>Keterangan</label><input aria-label="Keterangan tambahan" type="text" id="inKet" placeholder="Keterangan tambahan..." autocomplete="off"></div>
         <div class="form-group" style="justify-content: flex-end; align-items: flex-end; margin-top: 18px;"><button class="btn btn-primary" style="width: 100%;" onclick="submitTrx()">Simpan Transaksi</button></div>
       </div>
     </div>
 
     <div class="panel hidden" id="panelUsers">
-      <h3>👤 Manajemen User Terpusat</h3>
+      <h3>Manajemen User Terpusat</h3>
       <p>Buat, edit, dan kelola kredensial hak akses akun staf gudang Anda di bawah ini.</p>
       
       <!-- Form Akun Permanen Supabase Auth -->
       <div style="padding:10px 12px;margin-bottom:12px;border:1px solid #7c3aed55;border-radius:10px;background:#7c3aed10;font-size:11px;color:#c4b5fd;">
-        🔐 Akun pada menu ini tersimpan permanen di Supabase dan dapat digunakan dari PC/browser mana pun. Hanya Super Admin yang dapat membuat atau mengubah akun.
+        Akun pada menu ini tersimpan permanen di Supabase dan dapat digunakan dari PC/browser mana pun. Hanya Super Admin yang dapat membuat atau mengubah akun.
       </div>
       <div class="form-grid" style="margin-bottom:20px; padding-bottom:15px; border-bottom:1px dashed #23203f;">
         <div class="form-group"><label>Jenis Login</label><select id="newLoginType" onchange="updateNewUserLoginHint()"><option value="username">Username Tanpa Email</option><option value="email">Email</option></select></div>
-        <div class="form-group"><label id="newUserLabel">Username Login</label><input type="text" id="newUser" placeholder="contoh: gudangho" autocomplete="off"><small id="newUserHint" style="font-size:9px;color:#8b86a7;">3–30 karakter, tanpa spasi. Akun tersimpan permanen di Supabase.</small></div>
-        <div class="form-group"><label>Nama Pengguna</label><input type="text" id="newDisplayName" placeholder="Contoh: Gudang HO" autocomplete="off"></div>
-        <div class="form-group"><label>Password Sementara</label><input type="text" id="newPass" class="masked-password-input" placeholder="Minimal 8 karakter" autocomplete="new-password"></div>
+        <div class="form-group"><label id="newUserLabel">Username Login</label><input aria-label="contoh: gudangho" type="text" id="newUser" placeholder="contoh: gudangho" autocomplete="off"><small id="newUserHint" style="font-size:9px;color:#8b86a7;">3–30 karakter, tanpa spasi. Akun tersimpan permanen di Supabase.</small></div>
+        <div class="form-group"><label>Nama Pengguna</label><input aria-label="Contoh: Gudang HO" type="text" id="newDisplayName" placeholder="Contoh: Gudang HO" autocomplete="off"></div>
+        <div class="form-group"><label>Password Sementara</label><input aria-label="Minimal 8 karakter" type="text" id="newPass" class="masked-password-input" placeholder="Minimal 8 karakter" autocomplete="new-password"></div>
         <div class="form-group"><label>Hak Akses</label>
           <select id="newRole">
             <option value="operator">Gudang / Operator</option>
@@ -908,24 +1021,24 @@
             <option value="admin">Admin Operasional</option>
           </select>
         </div>
-        <div class="form-group" style="justify-content:flex-end;align-items:flex-end;"><button class="btn btn-primary" id="createCloudUserBtn" style="width:100%;" onclick="createUser()">☁️ Buat Akun Permanen</button></div>
+        <div class="form-group" style="justify-content:flex-end;align-items:flex-end;"><button class="btn btn-primary" id="createCloudUserBtn" style="width:100%;" onclick="createUser()">Buat Akun Permanen</button></div>
       </div>
 
       <!-- FORM SETELAN EMAIL NOTIFIKASI ALERTS -->
       <div style="margin-top: 20px; padding-top: 15px; border-top: 1px dashed #23203f; margin-bottom: 20px;">
-        <span style="font-size: 11px; font-weight: bold; color: #f2a93b; text-transform: uppercase; letter-spacing: 0.8px;">📧 Pengaturan Notifikasi Email (Alerts):</span>
+        <span style="font-size: 11px; font-weight: bold; color: #f2a93b; text-transform: uppercase; letter-spacing: 0.8px;">Pengaturan Notifikasi Email (Alerts):</span>
         <p style="font-size: 12px; color: #a29dbd; margin-top: 4px; margin-bottom: 12px;">Sistem akan mengirimkan email notifikasi secara otomatis ke alamat Anda ketika ada barang yang tingkat stoknya turun ke status Kritis atau Waspada.</p>
         
         <div class="form-grid">
-          <div class="form-group"><label>Email Penerima (Maks. 5 email, pisahkan dengan koma)</label><input type="text" id="emailTarget" placeholder="admin@livestock.id, manager@livestock.id" autocomplete="off"></div>
-          <div class="form-group"><label>Gmail Pengirim (SMTP)</label><input type="email" id="emailSmtpUser" placeholder="livestock.alerts@gmail.com" autocomplete="off"></div>
-          <div class="form-group"><label>App Password Gmail</label><input type="password" id="emailSmtpPass" placeholder="•••• •••• •••• ••••" autocomplete="off"></div>
+          <div class="form-group"><label>Email Penerima (Maks. 5 email, pisahkan dengan koma)</label><input aria-label="admin@livestock.id, manager@livestock.id" type="text" id="emailTarget" placeholder="admin@livestock.id, manager@livestock.id" autocomplete="off"></div>
+          <div class="form-group"><label>Gmail Pengirim (SMTP)</label><input aria-label="livestock.alerts@gmail.com" type="email" id="emailSmtpUser" placeholder="livestock.alerts@gmail.com" autocomplete="off"></div>
+          <div class="form-group"><label>App Password Gmail</label><input aria-label="•••• •••• •••• ••••" type="password" id="emailSmtpPass" placeholder="•••• •••• •••• ••••" autocomplete="off"></div>
           <div class="form-group" style="flex-direction: row; align-items: center; gap: 8px; margin-top: 20px;">
             <input type="checkbox" id="emailActive" style="width: 18px; height: 18px; cursor: pointer;">
             <label for="emailActive" style="font-size: 12px; color: #fff; cursor: pointer; text-transform: none; font-weight: 600; letter-spacing: 0;">Aktifkan Notifikasi Email Otomatis</label>
           </div>
           <div class="form-group" style="justify-content: flex-end; align-items: flex-end; flex-direction: row; gap: 10px;">
-            <button class="btn" id="testEmailBtn" style="color: #3fb950; border-color: #3fb95033; background: #3fb95010; font-weight: 600;" onclick="sendTestEmail()">🧪 Kirim Email Uji Coba</button>
+            <button class="btn" id="testEmailBtn" style="color: #3fb950; border-color: #3fb95033; background: #3fb95010; font-weight: 600;" onclick="sendTestEmail()">Kirim Email Uji Coba</button>
             <button class="btn btn-primary" onclick="saveEmailSettings()">Simpan Setelan Email</button>
           </div>
         </div>
@@ -933,7 +1046,7 @@
 
       <!-- Tabel Daftar User Aktif -->
       <div style="margin-top: 15px;">
-        <span style="font-size: 11px; font-weight: bold; color: #f2a93b; text-transform: uppercase; letter-spacing: 0.8px;">📋 Daftar User Terdaftar:</span>
+        <span style="font-size: 11px; font-weight: bold; color: #f2a93b; text-transform: uppercase; letter-spacing: 0.8px;">Daftar User Terdaftar:</span>
         <div class="table-wrap" style="margin-top: 8px;">
           <table style="table-layout: auto;">
             <thead>
@@ -963,25 +1076,25 @@
     <!-- DASHBOARD DOWNLOAD & REKAP KHUSUS -->
     <div class="panel hidden" id="panelDownloads">
       <div style="background:linear-gradient(135deg,rgba(34,197,94,.14),rgba(124,58,237,.10)); border:1px solid rgba(74,222,128,.24); border-radius:16px; padding:20px; margin-bottom:16px;">
-        <h3 style="margin:0 0 6px; color:#f5f3ff;">📥 Dashboard Download & Rekap</h3>
+        <h3 style="margin:0 0 6px; color:#f5f3ff;">Dashboard Download & Rekap</h3>
         <p style="margin:0; color:#a29dbd; font-size:12px;">Pusat unduhan Log Transaksi, Rekap Stok, dan Laporan Stok Harian dalam satu dashboard.</p>
       </div>
 
       <!-- DOWNLOAD LOG TRANSAKSI -->
       <div class="export-panel" id="exportLogPanel" style="display:flex; border-radius:16px; padding:18px; margin-bottom:14px; background:linear-gradient(135deg,#18152b,#12101f); border-color:#f2a93b44;">
         <div style="width:100%;">
-          <div style="font-size:14px; font-weight:800; color:#fbbf24; margin-bottom:4px;">🧾 Download Log Transaksi</div>
+          <div style="font-size:14px; font-weight:800; color:#fbbf24; margin-bottom:4px;">Download Log Transaksi</div>
           <div style="font-size:11px; color:#8b86a7; margin-bottom:12px;">Pilih periode transaksi, lalu download per gudang atau seluruh gudang.</div>
           <div style="display:flex; gap:9px; align-items:center; flex-wrap:wrap;">
             <div class="date-filter-box">
               <span>Dari:</span> <input type="date" id="exportStart" value="2026-08-01">
               <span>s/d</span> <input type="date" id="exportEnd" value="2026-08-04">
             </div>
-            <button class="btn btn-success" onclick="exportLogByWarehouse('HO')">📥 Excel HO</button>
-            <button class="btn btn-success" onclick="exportLogByWarehouse('AGEN')">📥 Excel AGEN</button>
-            <button class="btn btn-success" onclick="exportLogByWarehouse('RETURN')">📥 Excel RETURN</button>
-            <button class="btn btn-success" onclick="exportLogByWarehouse('CLM')">📥 Excel CLM</button>
-            <button class="btn btn-primary" onclick="exportLogByWarehouse('ALL')">📥 Excel Semua</button>
+            <button class="btn btn-success" onclick="exportLogByWarehouse('HO')">Excel HO</button>
+            <button class="btn btn-success" onclick="exportLogByWarehouse('AGEN')">Excel AGEN</button>
+            <button class="btn btn-success" onclick="exportLogByWarehouse('RETURN')">Excel RETURN</button>
+            <button class="btn btn-success" onclick="exportLogByWarehouse('CLM')">Excel CLM</button>
+            <button class="btn btn-primary" onclick="exportLogByWarehouse('ALL')">Excel Semua</button>
           </div>
         </div>
       </div>
@@ -989,7 +1102,7 @@
       <!-- DOWNLOAD REKAP STOK -->
       <div class="export-panel" id="exportStokPanel" style="display:flex; border-radius:16px; padding:18px; background:linear-gradient(135deg,#141f22,#12101f); border-color:#3fb95044;">
         <div style="width:100%;">
-          <div style="font-size:14px; font-weight:800; color:#4ade80; margin-bottom:4px;">📦 Download Rekap Stok</div>
+          <div style="font-size:14px; font-weight:800; color:#4ade80; margin-bottom:4px;">Download Rekap Stok</div>
           <div style="font-size:11px; color:#8b86a7; margin-bottom:12px;">File berisi Stok Awal, Total IN, Total OUT, dan Stok Akhir. Tanggal boleh dikosongkan untuk total berjalan.</div>
           <div style="display:flex; gap:9px; align-items:center; flex-wrap:wrap;">
             <div class="date-filter-box">
@@ -997,11 +1110,11 @@
               <span>s/d</span> <input type="date" id="stockExportEnd">
               <button class="btn" style="padding:3px 7px; font-size:10px;" onclick="document.getElementById('stockExportStart').value=''; document.getElementById('stockExportEnd').value=''">Reset</button>
             </div>
-            <button class="btn btn-success" onclick="exportStokByWarehouse('ho')">📥 Stok HO</button>
-            <button class="btn btn-success" onclick="exportStokByWarehouse('agen')">📥 Stok AGEN</button>
-            <button class="btn btn-success" onclick="exportStokByWarehouse('return')">📥 Stok RETURN</button>
-            <button class="btn btn-success" onclick="exportStokByWarehouse('clm')">📥 Stok CLM</button>
-            <button class="btn btn-primary" onclick="exportAllStockWorkbook()">📚 Semua Stok (3 Sheet)</button>
+            <button class="btn btn-success" onclick="exportStokByWarehouse('ho')">Stok HO</button>
+            <button class="btn btn-success" onclick="exportStokByWarehouse('agen')">Stok AGEN</button>
+            <button class="btn btn-success" onclick="exportStokByWarehouse('return')">Stok RETURN</button>
+            <button class="btn btn-success" onclick="exportStokByWarehouse('clm')">Stok CLM</button>
+            <button class="btn btn-primary" onclick="exportAllStockWorkbook()">Semua Stok (3 Sheet)</button>
           </div>
         </div>
       </div>
@@ -1009,7 +1122,7 @@
       <!-- DOWNLOAD / LAPORAN STOK HARIAN -->
       <div class="export-panel" id="downloadStokHarianPanel" style="display:flex; border-radius:16px; padding:18px; margin-top:14px; background:linear-gradient(135deg,#15182b,#12101f); border-color:#06b6d444;">
         <div style="width:100%;">
-          <div style="font-size:14px; font-weight:800; color:#67e8f9; margin-bottom:4px;">📅 Laporan &amp; Download Stok Harian</div>
+          <div style="font-size:14px; font-weight:800; color:#67e8f9; margin-bottom:4px;">Laporan &amp; Download Stok Harian</div>
           <div style="font-size:11px; color:#8b86a7; margin-bottom:12px;">Pilih periode dan gudang untuk melihat atau mengunduh laporan stok harian.</div>
           <div class="form-grid">
             <div class="form-group"><label>Dari Tanggal</label><input type="date" id="filterStart" value="2026-08-01"></div>
@@ -1023,8 +1136,8 @@
               </select>
             </div>
             <div class="form-group" style="flex-direction:row; align-items:flex-end; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-primary" onclick="renderStokHarian()">👁️ Tampilkan</button>
-              <button class="btn btn-success" onclick="exportStokHarian()">📥 Excel Stok Harian</button>
+              <button class="btn btn-primary" onclick="renderStokHarian()">Tampilkan</button>
+              <button class="btn btn-success" onclick="exportStokHarian()">Excel Stok Harian</button>
             </div>
           </div>
         </div>
@@ -1041,17 +1154,17 @@
     <div class="table-toolbar" id="tableToolbarSection">
       <div class="flex" style="gap: 8px; align-items: center; flex-wrap: wrap;">
         <div class="local-search-box">
-          <input type="text" id="localTableSearch" class="local-search-input" placeholder="🔍 Cari item / kode di tabel ini..." autocomplete="off">
+          <input aria-label="Cari item / kode di tabel ini" type="text" id="localTableSearch" class="local-search-input" placeholder="Cari item / kode di tabel ini..." autocomplete="off">
         </div>
         <div class="date-filter-box" id="tableDateFilterContainer">
-          <span>📅 Filter:</span>
+          <span>Filter:</span>
           <input type="date" id="tableFilterStart" value="2026-08-01" onchange="currentPage=1; tableDateFilterTouched=true; renderContent()">
           <span>s/d</span>
           <input type="date" id="tableFilterEnd" value="2026-08-04" onchange="currentPage=1; tableDateFilterTouched=true; renderContent()">
           <button class="btn" style="padding: 3px 6px; font-size: 10px;" onclick="resetTableDateFilter()">Reset</button>
         </div>
         <div class="date-filter-box" id="logTypeFilterContainer" style="display:none;">
-          <span>↔️ Jenis:</span>
+          <span>↔ Jenis:</span>
           <select id="logTypeFilter" onchange="currentPage=1; renderContent()" style="padding:4px 8px;border-radius:6px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;font-size:11px;">
             <option value="ALL">Semua IN &amp; OUT</option>
             <option value="IN">Hanya IN</option>
@@ -1061,7 +1174,7 @@
       </div>
       <div class="bulk-toolbar hidden" id="bulkToolbar" style="margin-bottom:0;">
         <span id="selectedLogInfo" style="font-size: 12px; color: #f2a93b;">0 log dipilih</span>
-        <button class="btn btn-danger" onclick="deleteSelectedLogs()">🗑️ Hapus Log Terpilih</button>
+        <button class="btn btn-danger" onclick="deleteSelectedLogs()">Hapus Log Terpilih</button>
       </div>
     </div>
 
@@ -1086,8 +1199,8 @@
     <div class="footer">
       <span id="footerInfo">LIVE STOCK SYSTEM · REPORT ASC v2026.10.05 | Shortcut: <kbd>Ctrl+I</kbd> (Input Trx), <kbd>Esc</kbd> (Tutup Modal)</span>
       <div class="flex" style="gap: 8px; margin-top: 4px; display: none;" id="adminFooterActions">
-        <button class="btn" onclick="pullData()" style="color:#f2a93b; border-color:#f2a93b;">☁️ Tarik Data dari Supabase</button>
-        <button class="btn" onclick="testGASConnection()" style="color:#58a6ff; border-color:#58a6ff;">🔌 Test Koneksi Supabase</button>
+        <button class="btn" onclick="pullData()" style="color:#f2a93b; border-color:#f2a93b;">Tarik Data dari Supabase</button>
+        <button class="btn" onclick="testGASConnection()" style="color:#58a6ff; border-color:#58a6ff;">Test Koneksi Supabase</button>
       </div>
     </div>
   </div>
@@ -1095,10 +1208,10 @@
 
 <div class="modal" id="loginModal">
   <div class="modal-card">
-    <h3>🔐 Login</h3>
+    <h3>Login</h3>
     <div style="font-size:10px;color:#a29dbd;margin-bottom:10px;padding:8px;border:1px solid #302852;border-radius:8px;">Gunakan <b>email Supabase</b> untuk login baru, atau username lama selama masa transisi.</div>
-    <div class="form-group"><label>Email Supabase / Username Lama</label><input type="text" id="loginUser" placeholder="admin@gudang.com atau admin" autocomplete="username"></div>
-    <div class="form-group"><label>Password</label><input type="text" id="loginPass" class="masked-password-input" placeholder="••••••••" autocomplete="off"></div>
+    <div class="form-group"><label>Email Supabase / Username Lama</label><input aria-label="admin@gudang.com atau admin" type="text" id="loginUser" placeholder="admin@gudang.com atau admin" autocomplete="username"></div>
+    <div class="form-group"><label>Password</label><input aria-label="••••••••" type="text" id="loginPass" class="masked-password-input" placeholder="••••••••" autocomplete="off"></div>
     <div class="flex">
       <button class="btn" onclick="hideLogin()">Batal</button>
       <button class="btn btn-primary" onclick="doLogin()">Masuk</button>
@@ -1108,10 +1221,10 @@
 
 <div class="modal" id="editUserModal">
   <div class="modal-card">
-    <h3>👤 Edit Kredensial User</h3>
+    <h3>Edit Kredensial User</h3>
     <input type="hidden" id="editUserOldName">
     <div class="form-group"><label>Username Baru</label><input type="text" id="editUserNewName"></div>
-    <div class="form-group"><label>Password Baru</label><input type="text" id="editUserNewPass" class="masked-password-input" placeholder="Kosongkan jika tidak ganti" autocomplete="off"></div>
+    <div class="form-group"><label>Password Baru</label><input aria-label="Kosongkan jika tidak ganti" type="text" id="editUserNewPass" class="masked-password-input" placeholder="Kosongkan jika tidak ganti" autocomplete="off"></div>
     <div class="form-group"><label>Role</label>
       <select id="editUserRole">
         <option value="staff">Staff</option>
@@ -1127,11 +1240,11 @@
 
 <div class="modal" id="editLogModal">
   <div class="modal-card">
-    <h3>✏️ Edit Transaksi</h3>
+    <h3>Edit Transaksi</h3>
     <input type="hidden" id="editLogId">
     <div class="form-group"><label>Tanggal</label><input type="date" id="editTgl"></div>
     <div class="form-group"><label>Ticket</label><input type="text" id="editTicket"></div>
-    <div class="form-group"><label>Barang</label><input type="text" id="editItem" list="dlAllItems" placeholder="🔍 Ketik cari barang..."></div>
+    <div class="form-group"><label>Barang</label><input aria-label="Ketik cari barang" type="text" id="editItem" list="dlAllItems" placeholder="Ketik cari barang..."></div>
     <div class="form-group"><label>Jenis</label>
       <select id="editJenis">
         <option value="in">IN</option>
@@ -1150,12 +1263,12 @@
 
 <div class="modal" id="viewFotoModal">
   <div class="modal-card" style="max-width: 600px; width: 90%;">
-    <h3>📷 Bukti Foto Surat Jalan</h3>
+    <h3>Bukti Foto Surat Jalan</h3>
     <div style="text-align: center; margin-top: 10px; background: #0d1117; padding: 10px; border-radius: 6px; border: 1px solid #30363d;">
       <img id="viewFotoImg" src="" alt="Bukti Surat Jalan" style="max-width: 100%; max-height: 70vh; object-fit: contain; border-radius: 4px;">
     </div>
     <div class="flex" style="margin-top: 12px; justify-content: flex-end;">
-      <a id="downloadFotoBtn" class="btn" href="" target="_blank" style="color: #3fb950; border-color: #3fb950;">📥 Download Gambar</a>
+      <a id="downloadFotoBtn" class="btn" href="" target="_blank" style="color: #3fb950; border-color: #3fb950;">Download Gambar</a>
       <button class="btn" onclick="hideViewFoto()">Tutup</button>
     </div>
   </div>
@@ -1163,7 +1276,7 @@
 
 <div class="modal" id="editMasterModal">
   <div class="modal-card">
-    <h3>✏️ Edit Master</h3>
+    <h3>Edit Master</h3>
     <input type="hidden" id="editMasterId">
     <div class="form-group"><label>Status</label>
       <select id="editMasterStatus">
@@ -1177,7 +1290,7 @@
     <div class="form-group"><label>Satuan</label><input type="text" id="editMasterSatuan"></div>
     <div class="form-group"><label>Buffer</label><input type="number" id="editMasterBuffer"></div>
     <div class="form-group"><label>Stok Awal</label><input type="number" id="editMasterAwal"></div>
-    <div class="form-group" style="grid-column: span 2;"><label>📷 Ganti/Unggah Foto Contoh Barang</label><input type="file" id="editMasterFile" accept="image/*"></div>
+    <div class="form-group" style="grid-column: span 2;"><label>Ganti/Unggah Foto Contoh Barang</label><input type="file" id="editMasterFile" accept="image/*"></div>
     <div class="flex">
       <button class="btn" onclick="hideEditMaster()">Batal</button>
       <button class="btn btn-primary" onclick="saveEditMaster()">Simpan</button>
@@ -1420,22 +1533,22 @@ function clearOfflineQueue() {
   if (confirm('Apakah Anda yakin ingin mengosongkan semua antrean transaksi offline yang tertunda?')) {
     localStorage.removeItem('stock_offline_queue');
     updateOfflineStatusUI();
-    showToast('🗑️ Antrean offline berhasil dikosongkan!', 'success');
+    showToast('Antrean offline berhasil dikosongkan!', 'success');
   }
 }
 
 async function syncOfflineQueue() {
   if (!isLoggedIn()) {
-    showToast('🔐 Login terlebih dahulu untuk sinkronisasi antrean!', 'error');
+    showToast('Login terlebih dahulu untuk sinkronisasi antrean!', 'error');
     showLogin(); return;
   }
   let queue = JSON.parse(localStorage.getItem('stock_offline_queue') || '[]');
   if (queue.length === 0) { showToast('Tidak ada antrean tertunda.', 'info'); return; }
 
   const btn = document.querySelector('#offlineQueueBox button');
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ Menyinkronkan...'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Menyinkronkan...'; }
   setStatus('syncing', 'SYNC QUEUE...');
-  showToast(`⏳ Memeriksa dan menyinkronkan ${queue.length} antrean...`, 'info');
+  showToast(`Memeriksa dan menyinkronkan ${queue.length} antrean...`, 'info');
 
   let successCount = 0;
   let rekeyedCount = 0;
@@ -1469,17 +1582,17 @@ async function syncOfflineQueue() {
   if (successCount > 0) addAudit('SYNC_OFFLINE', `Berhasil sinkron ${successCount} transaksi tertunda ke cloud`);
   updateOfflineStatusUI();
 
-  if (btn) { btn.disabled = false; btn.textContent = '🔄 Sinkron'; }
+  if (btn) { btn.disabled = false; btn.textContent = 'Sinkron'; }
   if (remaining.length === 0) {
     setStatus('online', 'ONLINE');
     const duplicateInfo = rekeyedCount > 0 ? ` (${rekeyedCount} baris yang sebelumnya tertimpa berhasil dipulihkan)` : '';
-    showToast(`✅ ${successCount} antrean berhasil disinkronkan${duplicateInfo}!`, 'success');
+    showToast(`${successCount} antrean berhasil disinkronkan${duplicateInfo}!`, 'success');
     await pullData();
   } else {
     // Internet dapat tetap online; tampilkan penyebab data sebenarnya, bukan pesan internet generik.
     setStatus('online', 'ONLINE · QUEUE ERROR');
     const reason = remaining[0].lastError || 'Data perlu diperiksa';
-    showToast(`⚠️ ${remaining.length} antrean belum tersinkron: ${reason}`, 'error');
+    showToast(`${remaining.length} antrean belum tersinkron: ${reason}`, 'error');
   }
 }
 const rowsPerPage = 25;
@@ -1975,18 +2088,18 @@ function showToast(message, type = 'info') {
 }
 
 async function testGASConnection() {
-  showToast('🔌 Mengecek koneksi ke Supabase...', 'info');
+  showToast('Mengecek koneksi ke Supabase...', 'info');
   setStatus('syncing', 'TESTING...');
   try {
     if (!supabaseClient) throw new Error('Supabase Client tidak terdeteksi! Periksa CDN atau kredensial.');
     // Coba query sederhana untuk cek koneksi
     const { data, error } = await supabaseClient.from('master_barang').select('count', { count: 'exact', head: true });
     if (error) throw error;
-    showToast('✅ Koneksi ke Supabase BERHASIL!', 'success');
+    showToast('Koneksi ke Supabase BERHASIL!', 'success');
     setStatus('online', 'ONLINE');
   } catch (error) {
     console.error('Supabase connection failed:', error);
-    showToast('❌ Gagal koneksi ke Supabase: Menggunakan data lokal. ' + error.message, 'error');
+    showToast('Gagal koneksi ke Supabase: Menggunakan data lokal. ' + error.message, 'error');
     setStatus('offline', 'OFFLINE (LOKAL)');
   }
 }
@@ -2373,7 +2486,7 @@ async function fetchAllRows(table, selectQuery, orderField, ascending, secondFie
 
 async function pullData() {
   const btn = document.querySelector('[onclick="pullData()"]');
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ Loading...'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'Loading...'; }
   setStatus('syncing', 'SYNCING...');
 
   try {
@@ -2544,13 +2657,13 @@ async function pullData() {
     scheduleSaveData();
     setStatus('online', 'ONLINE');
     localStorage.setItem('livestock_last_sync', new Date().toISOString());
-    showToast('✅ Data & Log berhasil diambil dari Supabase!', 'success');
+    showToast('Data & Log berhasil diambil dari Supabase!', 'success');
 
     if (btn) {
-      btn.textContent = '✅ Berhasil';
+      btn.textContent = 'Berhasil';
       setTimeout(() => {
         btn.disabled = false;
-        btn.textContent = '☁️ Tarik Data';
+        btn.textContent = 'Tarik Data';
       }, 2000);
     }
   } catch(e) {
@@ -2560,10 +2673,10 @@ async function pullData() {
     refreshAll();
     
     setStatus('offline', 'OFFLINE (LOKAL)');
-    showToast('⚠️ Gagal terhubung ke Supabase. Menggunakan data lokal.', 'error');
+    showToast('Gagal terhubung ke Supabase. Menggunakan data lokal.', 'error');
     if (btn) {
       btn.disabled = false;
-      btn.textContent = '☁️ Tarik Data';
+      btn.textContent = 'Tarik Data';
     }
   }
 }
@@ -2593,23 +2706,23 @@ async function doLogin() {
   const p = document.getElementById('loginPass').value.trim();
   if (u.includes('@')) {
     try {
-      showToast('⏳ Memverifikasi akun Supabase...', 'info');
+      showToast('Memverifikasi akun Supabase...', 'info');
       await loginWithSupabase(u, p);
       hideLogin(); updateUI(); await pullData();
-      showToast('✅ Login Supabase berhasil sebagai ' + currentUser.role, 'success');
+      showToast('Login Supabase berhasil sebagai ' + currentUser.role, 'success');
     } catch (err) {
       recordSystemError(err.message, 'supabase-auth');
-      showToast('❌ Login Supabase gagal: ' + err.message, 'error');
+      showToast('Login Supabase gagal: ' + err.message, 'error');
     }
     return;
   }
   // Username permanen Supabase: tidak memerlukan email untuk tim gudang.
   // Jika belum terdaftar sebagai akun permanen, lanjutkan fallback login lokal lama.
   try {
-    showToast('⏳ Memverifikasi akun permanen...', 'info');
+    showToast('Memverifikasi akun permanen...', 'info');
     await loginWithSupabase(usernameToInternalEmail(u), p, u);
     hideLogin(); updateUI(); await pullData();
-    showToast('✅ Login akun permanen berhasil sebagai ' + currentUser.username, 'success');
+    showToast('Login akun permanen berhasil sebagai ' + currentUser.username, 'success');
     return;
   } catch (permanentErr) {
     // Fallback transisi ke user lokal lama di bawah.
@@ -2625,7 +2738,7 @@ async function doLogin() {
       sessionStorage.setItem('stock_user', JSON.stringify(currentUser));
       hideLogin();
       updateUI();
-      showToast('✅ Login sebagai ' + u, 'success');
+      showToast('Login sebagai ' + u, 'success');
       return;
     }
 
@@ -2643,16 +2756,16 @@ async function doLogin() {
         sessionStorage.setItem('stock_user', JSON.stringify(currentUser));
         hideLogin();
         updateUI();
-        showToast('✅ Login sebagai ' + u, 'success');
+        showToast('Login sebagai ' + u, 'success');
         return;
       }
     } catch (err) {
       console.error('Hashing error, falling back to plaintext check:', err);
     }
 
-    showToast('❌ Username atau password salah!', 'error');
+    showToast('Username atau password salah!', 'error');
   } else {
-    showToast('❌ Username atau password salah!', 'error');
+    showToast('Username atau password salah!', 'error');
   }
 }
 async function logout() {
@@ -2691,7 +2804,7 @@ function updateUI() {
   if (currentUser) {
     loginBtn.style.display = 'none';
     logoutBtn.style.display = 'inline-block';
-    userStatus.innerHTML = '🟢 ' + currentUser.username.toUpperCase();
+    userStatus.innerHTML = '' + currentUser.username.toUpperCase();
     authBtns.forEach(b => b.style.display = canAccessDashboard(b.dataset.dash) ? 'inline-block' : 'none');
     if (usersBtn) usersBtn.style.display = canManageUsersMenu() ? 'inline-block' : 'none';
     if (adminFooterActions) adminFooterActions.style.display = isAdmin() ? 'flex' : 'none';
@@ -2750,7 +2863,7 @@ async function loadCloudUsers() {
     tbody.innerHTML='<tr><td colspan="6" class="text-center" style="padding:18px;color:#fbbf24;">Login menggunakan email Super Admin untuk mengelola akun permanen. Login username lama hanya mode transisi.</td></tr>';
     return;
   }
-  tbody.innerHTML='<tr><td colspan="6" class="text-center text-muted" style="padding:18px;">⏳ Memuat akun Supabase...</td></tr>';
+  tbody.innerHTML='<tr><td colspan="6" class="text-center text-muted" style="padding:18px;">Memuat akun Supabase...</td></tr>';
   try { const result=await cloudUserApi('GET'); cloudUsers=result.users||[]; renderUserTable(); }
   catch(err){tbody.innerHTML=`<tr><td colspan="6" class="text-center" style="padding:18px;color:#fb7185;">${escapeHtml(err.message)}<br><small>Pastikan api/admin-users.js dan SUPABASE_SERVICE_ROLE_KEY sudah terpasang.</small></td></tr>`;}
 }
@@ -2775,20 +2888,20 @@ async function createUser() {
   if(loginType==='email'&&!/^\S+@\S+\.\S+$/.test(login)){showToast('Masukkan email login yang valid.','error');return;}
   if(loginType==='username'&&!/^[a-z0-9._-]{3,30}$/.test(login)){showToast('Username 3–30 karakter tanpa spasi. Gunakan huruf kecil, angka, titik, _ atau -.','error');return;}
   if(password.length<8){showToast('Password sementara minimal 8 karakter.','error');return;}
-  const btn=document.getElementById('createCloudUserBtn');if(btn){btn.disabled=true;btn.textContent='⏳ Membuat...';}
+  const btn=document.getElementById('createCloudUserBtn');if(btn){btn.disabled=true;btn.textContent='Membuat...';}
   try{
     await cloudUserApi('POST',{login_type:loginType,login,password,display_name:displayName,role});
     document.getElementById('newUser').value='';document.getElementById('newDisplayName').value='';document.getElementById('newPass').value='';
     addAudit('CREATE_CLOUD_USER',`Membuat akun permanen ${login} (${role})`);
-    showToast(`✅ Akun ${login} berhasil dibuat dan dapat login dari PC lain.`, 'success');
+    showToast(`Akun ${login} berhasil dibuat dan dapat login dari PC lain.`, 'success');
     await loadCloudUsers();
-  }catch(err){showToast('❌ Gagal membuat akun: '+err.message,'error');}
-  finally{if(btn){btn.disabled=false;btn.textContent='☁️ Buat Akun Permanen';}}
+  }catch(err){showToast('Gagal membuat akun: '+err.message,'error');}
+  finally{if(btn){btn.disabled=false;btn.textContent='Buat Akun Permanen';}}
 }
-async function updateCloudUserRole(id,role){try{await cloudUserApi('PATCH',{id,role});showToast('✅ Role berhasil diperbarui.','success');await loadCloudUsers();}catch(err){showToast('❌ '+err.message,'error');await loadCloudUsers();}}
-async function toggleCloudUser(id,active){try{await cloudUserApi('PATCH',{id,active});showToast(active?'✅ Akun diaktifkan.':'⛔ Akun dinonaktifkan.','success');await loadCloudUsers();}catch(err){showToast('❌ '+err.message,'error');}}
-async function resetCloudUserPassword(id){const email=cloudUsers.find(u=>u.id===id)?.login_name||cloudUsers.find(u=>u.id===id)?.email||'akun';const password=prompt(`Password sementara baru untuk ${email} (minimal 8 karakter):`);if(password===null)return;if(password.length<8){showToast('Password minimal 8 karakter.','error');return;}try{await cloudUserApi('PATCH',{id,password});showToast('✅ Password berhasil diperbarui.','success');}catch(err){showToast('❌ '+err.message,'error');}}
-async function deleteCloudUser(id){const email=cloudUsers.find(u=>u.id===id)?.login_name||cloudUsers.find(u=>u.id===id)?.email||'akun';if(!confirm(`Hapus permanen akun ${email}?`))return;try{await cloudUserApi('DELETE',{id});showToast('✅ Akun permanen dihapus.','success');await loadCloudUsers();}catch(err){showToast('❌ '+err.message,'error');}}
+async function updateCloudUserRole(id,role){try{await cloudUserApi('PATCH',{id,role});showToast('Role berhasil diperbarui.','success');await loadCloudUsers();}catch(err){showToast(''+err.message,'error');await loadCloudUsers();}}
+async function toggleCloudUser(id,active){try{await cloudUserApi('PATCH',{id,active});showToast(active?'Akun diaktifkan.':'Akun dinonaktifkan.','success');await loadCloudUsers();}catch(err){showToast(''+err.message,'error');}}
+async function resetCloudUserPassword(id){const email=cloudUsers.find(u=>u.id===id)?.login_name||cloudUsers.find(u=>u.id===id)?.email||'akun';const password=prompt(`Password sementara baru untuk ${email} (minimal 8 karakter):`);if(password===null)return;if(password.length<8){showToast('Password minimal 8 karakter.','error');return;}try{await cloudUserApi('PATCH',{id,password});showToast('Password berhasil diperbarui.','success');}catch(err){showToast(''+err.message,'error');}}
+async function deleteCloudUser(id){const email=cloudUsers.find(u=>u.id===id)?.login_name||cloudUsers.find(u=>u.id===id)?.email||'akun';if(!confirm(`Hapus permanen akun ${email}?`))return;try{await cloudUserApi('DELETE',{id});showToast('Akun permanen dihapus.','success');await loadCloudUsers();}catch(err){showToast(''+err.message,'error');}}
 
 // Fungsi lama dipertahankan sebagai alias aman; pengelolaan baru memakai Supabase.
 function editUser(){showToast('Gunakan kontrol Role/Status pada tabel akun permanen.','info');}
@@ -2806,7 +2919,7 @@ function renderUserTable() {
     const owner=u.role==='super_admin'||u.is_owner;
     const roleControl=owner?`<span class="badge ok">${roleLabel(u.role)}</span>`:`<select onchange="updateCloudUserRole('${u.id}',this.value)" style="background:#0c0a18;color:#fff;border:1px solid #302852;border-radius:7px;padding:5px;"><option value="operator" ${u.role==='operator'?'selected':''}>Gudang</option><option value="viewer" ${u.role==='viewer'?'selected':''}>Viewer</option><option value="approver" ${u.role==='approver'?'selected':''}>Approver</option><option value="admin" ${u.role==='admin'?'selected':''}>Admin</option></select>`;
     const loginDisplay=u.login_name?`@${escapeHtml(u.login_name)} <span class="badge ok" style="font-size:8px;">USERNAME</span>`:escapeHtml(u.email);
-    return `<tr><td style="font-weight:700;color:#c4b5fd;">${loginDisplay}</td><td>${escapeHtml(u.display_name)}</td><td>${roleControl}</td><td><span class="badge ${u.active?'ok':'crit'}">${u.active?'AKTIF':'NONAKTIF'}</span></td><td>${u.last_sign_in_at?formatDateSimple(u.last_sign_in_at):'Belum login'}</td><td>${owner?'<span class="text-muted">Akun Pemilik</span>':`<button class="btn" style="padding:3px 7px;font-size:10px;" onclick="toggleCloudUser('${u.id}',${!u.active})">${u.active?'⛔ Nonaktifkan':'✅ Aktifkan'}</button> <button class="btn" style="padding:3px 7px;font-size:10px;" onclick="resetCloudUserPassword('${u.id}')">🔑 Password</button> <button class="btn btn-danger" style="padding:3px 7px;font-size:10px;" onclick="deleteCloudUser('${u.id}')">🗑️</button>`}</td></tr>`;
+    return `<tr><td style="font-weight:700;color:#c4b5fd;">${loginDisplay}</td><td>${escapeHtml(u.display_name)}</td><td>${roleControl}</td><td><span class="badge ${u.active?'ok':'crit'}">${u.active?'AKTIF':'NONAKTIF'}</span></td><td>${u.last_sign_in_at?formatDateSimple(u.last_sign_in_at):'Belum login'}</td><td>${owner?'<span class="text-muted">Akun Pemilik</span>':`<button class="btn" style="padding:3px 7px;font-size:10px;" onclick="toggleCloudUser('${u.id}',${!u.active})">${u.active?'Nonaktifkan':'Aktifkan'}</button> <button class="btn" style="padding:3px 7px;font-size:10px;" onclick="resetCloudUserPassword('${u.id}')">Password</button> <button class="btn btn-danger" style="padding:3px 7px;font-size:10px;" onclick="deleteCloudUser('${u.id}')">Hapus</button>`}</td></tr>`;
   }).join('');
 }
 
@@ -2822,7 +2935,7 @@ async function saveGerai() {
   saveData();
   addAudit('CREATE_GERAI', `Menambah gerai baru: ${nama} (${lokasi})`);
   
-  showToast('⏳ Menyimpan Gerai Baru di Cloud...', 'info');
+  showToast('Menyimpan Gerai Baru di Cloud...', 'info');
   const res = await syncToGAS('gerai', [nama], 'append');
 
   document.getElementById('newGeraiNama').value = '';
@@ -2830,11 +2943,11 @@ async function saveGerai() {
   refreshAll();
 
   if (res && res.isOffline) {
-    showToast('⚠️ Offline: Gerai disimpan lokal & masuk antrean sinkronisasi!', 'warn');
+    showToast('Offline: Gerai disimpan lokal & masuk antrean sinkronisasi!', 'warn');
   } else if (res && res.success) {
-    showToast('✅ Gerai berhasil ditambahkan & disinkronkan ke Supabase!', 'success');
+    showToast('Gerai berhasil ditambahkan & disinkronkan ke Supabase!', 'success');
   } else {
-    showToast('❌ Gagal sinkronisasi gerai baru ke cloud!', 'error');
+    showToast('Gagal sinkronisasi gerai baru ke cloud!', 'error');
   }
 }
 
@@ -2846,17 +2959,17 @@ async function deleteGerai(nama) {
     saveData();
     addAudit('DELETE_GERAI', `Menghapus gerai: ${nama}`);
     
-    showToast('⏳ Menghapus Gerai di Cloud...', 'info');
+    showToast('Menghapus Gerai di Cloud...', 'info');
     const res = await syncToGAS('gerai', null, 'delete', nama);
     
     refreshAll();
     
     if (res && res.isOffline) {
-      showToast('⚠️ Offline: Penghapusan gerai dicatat lokal & masuk antrean!', 'warn');
+      showToast('Offline: Penghapusan gerai dicatat lokal & masuk antrean!', 'warn');
     } else if (res && res.success) {
-      showToast('✅ Gerai berhasil dihapus & disinkronkan ke Supabase!', 'success');
+      showToast('Gerai berhasil dihapus & disinkronkan ke Supabase!', 'success');
     } else {
-      showToast('❌ Gagal menghapus gerai di cloud!', 'error');
+      showToast('Gagal menghapus gerai di cloud!', 'error');
     }
   }
 }
@@ -2939,7 +3052,7 @@ function runDataIntegrityTests(){
   return {tests,summary:{master:master.length,logs:logs.length,gerai:(data.gerai||[]).length,po:(data.po||[]).length},details:{duplicateMaster:duplicateMaster.slice(0,20),duplicateLogIds:duplicateLogIds.slice(0,20),orphanLogs:orphanLogs.slice(0,20).map(x=>x.id),invalidQty:invalidQty.slice(0,20).map(x=>x.id),invalidDates:invalidDates.slice(0,20).map(x=>x.id),negativeStock:negativeStock.slice(0,20).map(x=>`${x.gudang}:${x.kode}`)}};
 }
 async function runSystemDiagnostics(){
-  const btn=document.getElementById('runDiagnosticsBtn'),box=document.getElementById('systemDiagnosticsContent');if(btn){btn.disabled=true;btn.textContent='⏳ Memeriksa...';}if(box)box.innerHTML='<div style="padding:20px;text-align:center;color:#67e8f9;">Menghubungi layanan dan memeriksa data...</div>';
+  const btn=document.getElementById('runDiagnosticsBtn'),box=document.getElementById('systemDiagnosticsContent');if(btn){btn.disabled=true;btn.textContent='Memeriksa...';}if(box)box.innerHTML='<div style="padding:20px;text-align:center;color:#67e8f9;">Menghubungi layanan dan memeriksa data...</div>';
   const started=performance.now();let health={ok:false,database:{ok:false}},healthError='';
   try{if(window.location.hostname.endsWith('vercel.app')){const r=await fetch('/api/health?ts='+Date.now(),{cache:'no-store'});health=await r.json();if(!r.ok&&!health.database)throw new Error('Health API '+r.status);}else{const {error}=await supabaseClient.from('master_barang').select('id').limit(1);health={ok:!error,database:{ok:!error,latency_ms:Math.round(performance.now()-started)},auth_proxy:{ok:true,mode:'local'}};}}catch(e){healthError=e.message;recordSystemError(e.message,'diagnostics');}
   const integrity=runDataIntegrityTests(),queue=JSON.parse(localStorage.getItem('stock_offline_queue')||'[]'),email=JSON.parse(localStorage.getItem('stock_email_settings')||'null'),errors=JSON.parse(localStorage.getItem('livestock_error_log')||'[]');
@@ -3062,7 +3175,7 @@ function openExecutiveCard(target) {
     const destination = route.anchor === 'globalRiskTableBody' ? anchor?.closest('.chart-card') : anchor;
     destination?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, 180);
-  showToast('✅ ' + route.message, 'success');
+  showToast('' + route.message, 'success');
 }
 function executiveCardKey(event, target) {
   if (event.key === 'Enter' || event.key === ' ') {
@@ -3082,15 +3195,15 @@ function renderExecutiveDashboard() {
   const urgent = forecasts.filter(r=>r.daysToEmpty!==null && r.daysToEmpty<=7).sort((a,b)=>a.daysToEmpty-b.daysToEmpty).slice(0,8);
   const recent=(data.logs||[]).filter(l=>logPassesGlobalFilter(l)).slice().sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal))).slice(0,6);
   el.innerHTML=`
-    <div style="background:linear-gradient(135deg,#21163f,#101827);border:1px solid #7c3aed55;border-radius:16px;padding:20px;margin-bottom:14px;"><h3 style="margin:0 0 5px;">🏠 Ringkasan Eksekutif</h3><p style="margin:0;color:#a29dbd;font-size:12px;">Kondisi seluruh gudang dalam satu tampilan. Data hanya dibaca, tidak mengubah transaksi.</p></div>
+    <div style="background:linear-gradient(135deg,#21163f,#101827);border:1px solid #7c3aed55;border-radius:16px;padding:20px;margin-bottom:14px;"><h3 style="margin:0 0 5px;">Ringkasan Eksekutif</h3><p style="margin:0;color:#a29dbd;font-size:12px;">Kondisi seluruh gudang dalam satu tampilan. Data hanya dibaca, tidak mengubah transaksi.</p></div>
     <div class="kpi-row" style="display:grid;margin-bottom:14px;">
-      <div class="kpi executive-clickable" role="button" tabindex="0" aria-label="Buka Grafik Total Stok Global" onclick="openExecutiveCard('total')" onkeydown="executiveCardKey(event,'total')"><div class="kpi-info"><span class="label">Total Stok Global</span><span class="value">${fmt(totalStock)}</span></div><div class="kpi-icon">📦</div></div>
-      <div class="kpi executive-clickable" role="button" tabindex="0" aria-label="Buka daftar stok Kritis dan Waspada" onclick="openExecutiveCard('risk')" onkeydown="executiveCardKey(event,'risk')"><div class="kpi-info"><span class="label">Kritis / Waspada</span><span class="value">${crit} / ${warn}</span></div><div class="kpi-icon">⚠️</div></div>
-      <div class="kpi executive-clickable" role="button" tabindex="0" aria-label="Buka transaksi masuk dan keluar hari ini" onclick="openExecutiveCard('movement')" onkeydown="executiveCardKey(event,'movement')"><div class="kpi-info"><span class="label">IN / OUT Hari Ini</span><span class="value" style="font-size:20px;">+${fmt(inToday)} / -${fmt(outToday)}</span></div><div class="kpi-icon">↔️</div></div>
+      <div class="kpi executive-clickable" role="button" tabindex="0" aria-label="Buka Grafik Total Stok Global" onclick="openExecutiveCard('total')" onkeydown="executiveCardKey(event,'total')"><div class="kpi-info"><span class="label">Total Stok Global</span><span class="value">${fmt(totalStock)}</span></div><div class="kpi-icon"></div></div>
+      <div class="kpi executive-clickable" role="button" tabindex="0" aria-label="Buka daftar stok Kritis dan Waspada" onclick="openExecutiveCard('risk')" onkeydown="executiveCardKey(event,'risk')"><div class="kpi-info"><span class="label">Kritis / Waspada</span><span class="value">${crit} / ${warn}</span></div><div class="kpi-icon"></div></div>
+      <div class="kpi executive-clickable" role="button" tabindex="0" aria-label="Buka transaksi masuk dan keluar hari ini" onclick="openExecutiveCard('movement')" onkeydown="executiveCardKey(event,'movement')"><div class="kpi-info"><span class="label">IN / OUT Hari Ini</span><span class="value" style="font-size:20px;">+${fmt(inToday)} / -${fmt(outToday)}</span></div><div class="kpi-icon">↔</div></div>
     </div>
     <div class="analytics-grid" style="grid-template-columns:repeat(auto-fit,minmax(360px,1fr));">
-      <div class="chart-card executive-clickable" role="button" tabindex="0" aria-label="Buka Prediksi Stok Habis" onclick="openExecutiveCard('forecast')" onkeydown="executiveCardKey(event,'forecast')" style="align-items:stretch;"><h4>🚨 Prediksi Habis ≤ 7 Hari</h4><div class="scroll" style="max-height:300px;"><table><thead><tr><th>Gudang</th><th>Barang</th><th>Stok</th><th>Estimasi</th></tr></thead><tbody>${urgent.length?urgent.map(r=>`<tr><td>${r.gudang}</td><td>${r.item}</td><td class="text-right">${fmt(r.stock)}</td><td>${forecastBadge(r)}</td></tr>`).join(''):'<tr><td colspan="4" class="text-center text-muted">Tidak ada prediksi mendesak</td></tr>'}</tbody></table></div></div>
-      <div class="chart-card executive-clickable" role="button" tabindex="0" aria-label="Buka Download Log Transaksi" onclick="openExecutiveCard('activity')" onkeydown="executiveCardKey(event,'activity')" style="align-items:stretch;"><h4>🕘 Aktivitas Terbaru</h4><div class="scroll" style="max-height:300px;"><table><thead><tr><th>Tanggal</th><th>Gudang</th><th>Barang</th><th>IN/OUT</th></tr></thead><tbody>${recent.map(l=>`<tr><td>${formatDateSimple(l.tanggal)}</td><td>${getNormalizedStatus(l.status)}</td><td>${l.item}</td><td>${num(l.in)>0?'+'+fmt(num(l.in)):'-'+fmt(num(l.out))}</td></tr>`).join('')}</tbody></table></div></div>
+      <div class="chart-card executive-clickable" role="button" tabindex="0" aria-label="Buka Prediksi Stok Habis" onclick="openExecutiveCard('forecast')" onkeydown="executiveCardKey(event,'forecast')" style="align-items:stretch;"><h4>Prediksi Habis ≤ 7 Hari</h4><div class="scroll" style="max-height:300px;"><table><thead><tr><th>Gudang</th><th>Barang</th><th>Stok</th><th>Estimasi</th></tr></thead><tbody>${urgent.length?urgent.map(r=>`<tr><td>${r.gudang}</td><td>${r.item}</td><td class="text-right">${fmt(r.stock)}</td><td>${forecastBadge(r)}</td></tr>`).join(''):'<tr><td colspan="4" class="text-center text-muted">Tidak ada prediksi mendesak</td></tr>'}</tbody></table></div></div>
+      <div class="chart-card executive-clickable" role="button" tabindex="0" aria-label="Buka Download Log Transaksi" onclick="openExecutiveCard('activity')" onkeydown="executiveCardKey(event,'activity')" style="align-items:stretch;"><h4>Aktivitas Terbaru</h4><div class="scroll" style="max-height:300px;"><table><thead><tr><th>Tanggal</th><th>Gudang</th><th>Barang</th><th>IN/OUT</th></tr></thead><tbody>${recent.map(l=>`<tr><td>${formatDateSimple(l.tanggal)}</td><td>${getNormalizedStatus(l.status)}</td><td>${l.item}</td><td>${num(l.in)>0?'+'+fmt(num(l.in)):'-'+fmt(num(l.out))}</td></tr>`).join('')}</tbody></table></div></div>
     </div>`;
 }
 
@@ -3116,17 +3229,17 @@ function exportAllStockWorkbook(){
   if(start&&end&&start>end){showToast('Tanggal mulai tidak boleh melebihi tanggal selesai!','error');return;}
   const wb=XLSX.utils.book_new();
   [['ho','HO'],['agen','AGEN'],['return','RETURN'],['clm','CLM']].forEach(([key,label])=>{let rows=(start||end)?getStockRowsForPeriod(key,start,end):(data[key]||[]);rows=applyGlobalStockFilter(rows,label).sort((a,b)=>String(a.kode||'').localeCompare(String(b.kode||''),'id',{numeric:true}));const out=rows.map((r,i)=>({'NO':i+1,'KODE':r.kode,'NAMA BARANG':r.item,'SATUAN':r.satuan,'STOK AWAL / AWAL PERIODE':num(r.awal),'BUFFER':num(r.buffer),'TOTAL IN':num(r.totalIn),'TOTAL OUT':num(r.totalOut),'STOK AKHIR':num(r.akhir),'CEK RUMUS':Math.abs(num(r.akhir)-(num(r.awal)+num(r.totalIn)-num(r.totalOut)))<0.000001?'SESUAI':'SELISIH','SELISIH HITUNG':num(r.akhir)-(num(r.awal)+num(r.totalIn)-num(r.totalOut)),'STATUS':statusLabel[r.status]||'AMAN'}));XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(out),`Stok_${label}`);});
-  XLSX.writeFile(wb,`Rekap_Semua_Stok_${start||'awal'}_sd_${end||'berjalan'}.xlsx`);showToast('✅ Semua stok berhasil didownload dalam 3 sheet!','success');
+  XLSX.writeFile(wb,`Rekap_Semua_Stok_${start||'awal'}_sd_${end||'berjalan'}.xlsx`);showToast('Semua stok berhasil didownload dalam 3 sheet!','success');
 }
 
 function createBackupPayload(){return {app:'LiveStockConsumable',version:2,created_at:new Date().toISOString(),created_by:currentUser?.username||'System',data:JSON.parse(JSON.stringify(data))};}
 function downloadBlob(content,name,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function downloadBackupJSON(){if(!isAdmin()){showToast('Hanya admin yang dapat membuat backup!','error');return;}const d=new Date().toISOString().replace(/[:.]/g,'-');downloadBlob(JSON.stringify(createBackupPayload(),null,2),`Backup_LiveStock_${d}.json`,'application/json');addAudit('BACKUP_EXPORT','Mengunduh backup JSON lengkap');showToast('✅ Backup JSON berhasil dibuat!','success');}
+function downloadBackupJSON(){if(!isAdmin()){showToast('Hanya admin yang dapat membuat backup!','error');return;}const d=new Date().toISOString().replace(/[:.]/g,'-');downloadBlob(JSON.stringify(createBackupPayload(),null,2),`Backup_LiveStock_${d}.json`,'application/json');addAudit('BACKUP_EXPORT','Mengunduh backup JSON lengkap');showToast('Backup JSON berhasil dibuat!','success');}
 function downloadBackupExcel(){if(!isAdmin()){showToast('Hanya admin yang dapat membuat backup!','error');return;}if(typeof XLSX==='undefined'){showToast('XLSX tidak tersedia!','error');return;}const wb=XLSX.utils.book_new();const sheets={Master:[...(data.master||[])].sort((a,b)=>String(a.kode||'').localeCompare(String(b.kode||''),'id',{numeric:true})),Log_Transaksi:sortLogsOldestFirst(data.logs||[]),Gerai:(data.gerai||[]).map(n=>({nama:n})),Purchase_Orders:[...(data.po||[])].sort((a,b)=>compareOptionalDateAscending(a,b,'tgl_order')),PO_Deliveries:[...(data.po_deliveries||[])].sort((a,b)=>compareOptionalDateAscending(a,b,'tgl_masuk')),Audit:data.audit||[]};Object.entries(sheets).forEach(([n,r])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(r),n.slice(0,31)));XLSX.writeFile(wb,`Backup_LiveStock_${new Date().toISOString().split('T')[0]}.xlsx`);addAudit('BACKUP_EXPORT','Mengunduh backup Excel multi-sheet');}
 function previewRestoreBackup(){
   if(!isAdmin()){showToast('Hanya admin yang dapat memulihkan backup!','error');return;}
   const file=document.getElementById('restoreBackupFile')?.files?.[0], box=document.getElementById('restorePreview');pendingRestoreBackup=null;if(!file)return;
-  const reader=new FileReader();reader.onload=e=>{try{const payload=JSON.parse(e.target.result);const d=payload.data;if(!d||!Array.isArray(d.master)||!Array.isArray(d.logs))throw new Error('Struktur backup tidak valid');pendingRestoreBackup=payload;box.innerHTML=`<div style="padding:10px;border:1px solid #22c55e55;border-radius:10px;background:#22c55e0d;font-size:11px;"><b style="color:#4ade80;">✅ Backup valid — belum diterapkan</b><br>Master: ${d.master.length} · Log: ${d.logs.length} · Gerai: ${(d.gerai||[]).length} · PO: ${(d.po||[]).length}<br>Dibuat: ${formatDateSimple(payload.created_at)}<br><button class="btn btn-danger" style="margin-top:8px;" onclick="confirmRestoreBackup()">Konfirmasi & Gabungkan Backup</button></div>`;}catch(err){box.innerHTML=`<span class="badge crit">File tidak valid: ${err.message}</span>`;}};reader.readAsText(file);
+  const reader=new FileReader();reader.onload=e=>{try{const payload=JSON.parse(e.target.result);const d=payload.data;if(!d||!Array.isArray(d.master)||!Array.isArray(d.logs))throw new Error('Struktur backup tidak valid');pendingRestoreBackup=payload;box.innerHTML=`<div style="padding:10px;border:1px solid #22c55e55;border-radius:10px;background:#22c55e0d;font-size:11px;"><b style="color:#4ade80;">Backup valid — belum diterapkan</b><br>Master: ${d.master.length} · Log: ${d.logs.length} · Gerai: ${(d.gerai||[]).length} · PO: ${(d.po||[]).length}<br>Dibuat: ${formatDateSimple(payload.created_at)}<br><button class="btn btn-danger" style="margin-top:8px;" onclick="confirmRestoreBackup()">Konfirmasi & Gabungkan Backup</button></div>`;}catch(err){box.innerHTML=`<span class="badge crit">File tidak valid: ${err.message}</span>`;}};reader.readAsText(file);
 }
 async function upsertInChunks(table,rows,size=400){for(let i=0;i<rows.length;i+=size){const {error}=await supabaseClient.from(table).upsert(rows.slice(i,i+size));if(error)throw error;}}
 async function confirmRestoreBackup(){
@@ -3141,8 +3254,8 @@ async function confirmRestoreBackup(){
     if((d.gerai||[]).length)await upsertInChunks('gerai',d.gerai.map(n=>({nama:n})));
     if((d.po||[]).length)await upsertInChunks('purchase_orders',d.po.map(p=>({id:p.id,tgl_order:p.tgl_order,no_po:p.no_po,nama_vendor:p.nama_vendor,kode_barang:p.kode_barang,nama_barang:p.nama_barang,gudang:p.gudang,qty_order:num(p.qty_order),due_date:p.due_date})));
     if((d.po_deliveries||[]).length)await upsertInChunks('po_deliveries',d.po_deliveries.map(x=>({id:x.id,no_po:x.no_po,tgl_masuk:x.tgl_masuk,no_sj:x.no_sj,qty_masuk:num(x.qty_masuk),keterangan:x.keterangan||'-',user_penerima:x.user_penerima||'System',foto_sj_url:x.foto_sj_url||'-'})));
-    addAudit('RESTORE_BACKUP',`Menggabungkan backup ${pendingRestoreBackup.created_at||''}`);pendingRestoreBackup=null;await pullData();showToast('✅ Pemulihan selesai dan data telah dimuat ulang!','success');
-  }catch(err){console.error(err);showToast('❌ Pemulihan berhenti: '+(err.message||JSON.stringify(err)),'error');setStatus('offline','RESTORE ERROR');}
+    addAudit('RESTORE_BACKUP',`Menggabungkan backup ${pendingRestoreBackup.created_at||''}`);pendingRestoreBackup=null;await pullData();showToast('Pemulihan selesai dan data telah dimuat ulang!','success');
+  }catch(err){console.error(err);showToast('Pemulihan berhenti: '+(err.message||JSON.stringify(err)),'error');setStatus('offline','RESTORE ERROR');}
 }
 
 // ===== PREVIEW & VALIDASI UPLOAD MASSAL =====
@@ -3248,7 +3361,7 @@ function previewBulkUpload(){
       const cell=v=>`<td style="padding:4px 6px;border-bottom:1px solid #2a2440;vertical-align:top;">${escapeHtml(v)}</td>`;
       const head=t=>`<th style="text-align:left;padding:4px 6px;color:#a29dbd;font-size:10px;">${t}</th>`;
       box.classList.remove('hidden');
-      box.innerHTML=`<div style="padding:13px;border:1px solid #7c3aed66;background:#7c3aed10;border-radius:12px;"><b style="color:#c4b5fd;">🔍 Hasil Preview — data belum disimpan</b><div style="display:flex;gap:7px;flex-wrap:wrap;margin:9px 0;"><span class="badge ok">Valid: ${valid}</span><span class="badge ok">Ticket otomatis: ${autoTicketCount}</span><span class="badge warn">Akan mengganti/duplikat: ${replace}</span><span class="badge ${invalid.length?'crit':'ok'}">Tidak valid: ${invalid.length}</span><span class="badge ${negative?'warn':'ok'}">Stok minus diizinkan: ${negative}</span></div>${bulkPreviewDetailSection('⛔ Tidak valid — perbaiki baris ini di Excel',invalid,`${head('Baris')}${head('Tanggal')}${head('Kode')}${head('Masalah')}`,x=>`<tr>${cell(x.baris)}${cell(x.tanggal)}${cell(x.kode)}${cell(x.reason)}</tr>`,true)}${bulkPreviewDetailSection('🔁 Akan mengganti/duplikat — cek baris ini sebelum konfirmasi',replaceDetails,`${head('Baris')}${head('Tanggal')}${head('Ticket')}${head('Barang')}${head('Jenis')}${head('QTY')}${head('Gerai')}${head('Masalah')}`,x=>`<tr>${cell(x.baris)}${cell(x.tanggal)}${cell(x.ticket)}${cell(x.kode+' — '+x.item)}${cell(x.jenis.toUpperCase())}${cell(x.qty)}${cell(x.gerai)}${cell(x.masalah)}</tr>`,true)}${bulkPreviewDetailSection('⚠️ Stok jadi minus — saldo setelah baris ini diproses',negativeDetails,`${head('Baris')}${head('Tanggal')}${head('Ticket')}${head('Barang')}${head('Jenis')}${head('QTY')}${head('Gerai')}${head('Saldo')}`,x=>`<tr>${cell(x.baris)}${cell(x.tanggal)}${cell(x.ticket)}${cell(x.kode+' — '+x.item)}${cell(x.jenis.toUpperCase())}${cell(x.qty)}${cell(x.gerai)}${cell(x.saldo)}</tr>`,true)}${bulkPreviewDetailSection('🎫 Ticket otomatis — dibuat karena kolom Ticket kosong',autoTicketDetails,`${head('Baris')}${head('Tanggal')}${head('Ticket dibuat')}${head('Barang')}${head('Jenis')}${head('QTY')}${head('Gerai')}`,x=>`<tr>${cell(x.baris)}${cell(x.tanggal)}${cell(x.ticket)}${cell(x.kode+' — '+x.item)}${cell(x.jenis.toUpperCase())}${cell(x.qty)}${cell(x.gerai)}</tr>`,false)}${negative?`<div style="font-size:10px;color:#fbbf24;margin-top:10px;">⚠️ Stok minus tetap akan disimpan ke Log Transaksi. Saldo dapat dipulihkan melalui Transfer HO → AGEN atau transaksi IN berikutnya.</div>`:''}<button class="btn btn-primary" style="margin-top:10px;" ${valid?'':'disabled'} onclick="approveBulkPreview()">✅ Konfirmasi & Proses ${valid} Data Valid</button></div>`;
+      box.innerHTML=`<div style="padding:13px;border:1px solid #7c3aed66;background:#7c3aed10;border-radius:12px;"><b style="color:#c4b5fd;">Hasil Preview — data belum disimpan</b><div style="display:flex;gap:7px;flex-wrap:wrap;margin:9px 0;"><span class="badge ok">Valid: ${valid}</span><span class="badge ok">Ticket otomatis: ${autoTicketCount}</span><span class="badge warn">Akan mengganti/duplikat: ${replace}</span><span class="badge ${invalid.length?'crit':'ok'}">Tidak valid: ${invalid.length}</span><span class="badge ${negative?'warn':'ok'}">Stok minus diizinkan: ${negative}</span></div>${bulkPreviewDetailSection('Tidak valid — perbaiki baris ini di Excel',invalid,`${head('Baris')}${head('Tanggal')}${head('Kode')}${head('Masalah')}`,x=>`<tr>${cell(x.baris)}${cell(x.tanggal)}${cell(x.kode)}${cell(x.reason)}</tr>`,true)}${bulkPreviewDetailSection('Akan mengganti/duplikat — cek baris ini sebelum konfirmasi',replaceDetails,`${head('Baris')}${head('Tanggal')}${head('Ticket')}${head('Barang')}${head('Jenis')}${head('QTY')}${head('Gerai')}${head('Masalah')}`,x=>`<tr>${cell(x.baris)}${cell(x.tanggal)}${cell(x.ticket)}${cell(x.kode+' — '+x.item)}${cell(x.jenis.toUpperCase())}${cell(x.qty)}${cell(x.gerai)}${cell(x.masalah)}</tr>`,true)}${bulkPreviewDetailSection('Stok jadi minus — saldo setelah baris ini diproses',negativeDetails,`${head('Baris')}${head('Tanggal')}${head('Ticket')}${head('Barang')}${head('Jenis')}${head('QTY')}${head('Gerai')}${head('Saldo')}`,x=>`<tr>${cell(x.baris)}${cell(x.tanggal)}${cell(x.ticket)}${cell(x.kode+' — '+x.item)}${cell(x.jenis.toUpperCase())}${cell(x.qty)}${cell(x.gerai)}${cell(x.saldo)}</tr>`,true)}${bulkPreviewDetailSection('Ticket otomatis — dibuat karena kolom Ticket kosong',autoTicketDetails,`${head('Baris')}${head('Tanggal')}${head('Ticket dibuat')}${head('Barang')}${head('Jenis')}${head('QTY')}${head('Gerai')}`,x=>`<tr>${cell(x.baris)}${cell(x.tanggal)}${cell(x.ticket)}${cell(x.kode+' — '+x.item)}${cell(x.jenis.toUpperCase())}${cell(x.qty)}${cell(x.gerai)}</tr>`,false)}${negative?`<div style="font-size:10px;color:#fbbf24;margin-top:10px;">Stok minus tetap akan disimpan ke Log Transaksi. Saldo dapat dipulihkan melalui Transfer HO → AGEN atau transaksi IN berikutnya.</div>`:''}<button class="btn btn-primary" style="margin-top:10px;" ${valid?'':'disabled'} onclick="approveBulkPreview()">Konfirmasi & Proses ${valid} Data Valid</button></div>`;
     }catch(err){box.classList.remove('hidden');box.innerHTML=`<span class="badge crit">Gagal membaca file: ${escapeHtml(err.message)}</span>`;}
   };
   reader.readAsArrayBuffer(file);
@@ -3308,7 +3421,7 @@ function renderKPIs() {
       <span class="label">Stok Rendah (${activeDash.toUpperCase()})</span>
       <span class="value">${fmt(crit)}</span>
     </div>
-    <div class="kpi-icon" style="background: rgba(249,115,22,0.25); color: #f97316;">⚠️</div>
+    <div class="kpi-icon" style="background: rgba(249,115,22,0.25); color: #f97316;"></div>
   `;
   // Update KPI 2 (Total Item)
   document.querySelector('.kpi:nth-child(2)').innerHTML = `
@@ -3316,7 +3429,7 @@ function renderKPIs() {
       <span class="label">Total Produk (${activeDash.toUpperCase()})</span>
       <span class="value">${fmt(total)}</span>
     </div>
-    <div class="kpi-icon" style="background: rgba(124,58,237,0.25); color: #c084fc;">📦</div>
+    <div class="kpi-icon" style="background: rgba(124,58,237,0.25); color: #c084fc;"></div>
   `;
   // Update KPI 3 (Total Stok)
   document.querySelector('.kpi:nth-child(3)').innerHTML = `
@@ -3324,7 +3437,7 @@ function renderKPIs() {
       <span class="label">Total Stok (${activeDash.toUpperCase()})</span>
       <span class="value">${fmt(totalStok)}</span>
     </div>
-    <div class="kpi-icon" style="background: rgba(6,182,212,0.25); color: #22d3ee;">📊</div>
+    <div class="kpi-icon" style="background: rgba(6,182,212,0.25); color: #22d3ee;"></div>
   `;
 }
 
@@ -3356,19 +3469,19 @@ function renderTabs() {
   else tabs = ['ho', 'agen', 'return', 'clm', 'logs_all'];
 
   const tabLabels = {
-    ho: '🏢 Stok HO',
-    agen: '🏪 Stok AGEN',
-    return: '📦 Stok RETURN',
-    clm: '🧰 Stok CLM',
-    master_ho: '📋 Master HO',
-    master_agen: '📋 Master AGEN',
-    master_return: '📋 Master RETURN',
-    master_clm: '📋 Master CLM',
-    logs_ho: '📝 Log HO',
-    logs_agen: '📝 Log AGEN',
-    logs_return: '📝 Log RETURN',
-    logs_clm: '📝 Log CLM',
-    logs_all: '📝 Semua Log'
+    ho: 'Stok HO',
+    agen: 'Stok AGEN',
+    return: 'Stok RETURN',
+    clm: 'Stok CLM',
+    master_ho: 'Master HO',
+    master_agen: 'Master AGEN',
+    master_return: 'Master RETURN',
+    master_clm: 'Master CLM',
+    logs_ho: 'Log HO',
+    logs_agen: 'Log AGEN',
+    logs_return: 'Log RETURN',
+    logs_clm: 'Log CLM',
+    logs_all: 'Semua Log'
   };
 
   if (!tabs.includes(activeTab)) activeTab = tabs[0];
@@ -3671,7 +3784,7 @@ async function deleteSelectedLogs() {
   }
 
   refreshAll();
-  showToast(`✅ Berhasil menghapus ${idsToDelete.length} log transaksi dengan cepat!`, 'success');
+  showToast(`Berhasil menghapus ${idsToDelete.length} log transaksi dengan cepat!`, 'success');
 }
 
 async function deleteLog(id) {
@@ -3699,7 +3812,7 @@ async function deleteLog(id) {
   await syncBulkDeleteToGAS('Log_Transaksi', [id]);
   
   refreshAll();
-  showToast('✅ Log transaksi berhasil dihapus!', 'success');
+  showToast('Log transaksi berhasil dihapus!', 'success');
 }
 
 function renderChartsContainer() {
@@ -3722,13 +3835,13 @@ function renderChartsContainer() {
   container.innerHTML = `
     <div class="analytics-grid">
       <div class="chart-card">
-        <h4>🟢 Kesehatan Stok (${activeTab.toUpperCase()})</h4>
+        <h4>Kesehatan Stok (${activeTab.toUpperCase()})</h4>
         <div class="chart-container">
           <canvas id="warehouseHealthChart"></canvas>
         </div>
       </div>
       <div class="chart-card">
-        <h4>🔥 Top 5 Pengeluaran Terbanyak (${activeTab.toUpperCase()})</h4>
+        <h4>Top 5 Pengeluaran Terbanyak (${activeTab.toUpperCase()})</h4>
         <div class="chart-container">
           <canvas id="warehouseOutflowChart"></canvas>
         </div>
@@ -3772,7 +3885,7 @@ function renderGlobalGrafikDashboard() {
       ['grafikGlobalStockWarehouse', 'grafikGlobalDailyTrx', 'grafikGlobalTopProducts'].forEach(id => {
         const el = document.getElementById(id);
         if (el) {
-          el.parentElement.innerHTML = '<div style="color: #8b949e; font-size: 11px; text-align: center; padding: 40px 20px;">⚠️ Grafik analitik tidak dapat dimuat (CDN Chart.js terblokir/offline)</div>';
+          el.parentElement.innerHTML = '<div style="color: #8b949e; font-size: 11px; text-align: center; padding: 40px 20px;">Grafik analitik tidak dapat dimuat (CDN Chart.js terblokir/offline)</div>';
         }
       });
       return;
@@ -4014,13 +4127,13 @@ function renderContent() {
       rows = getStockRowsForPeriod(key, fStartVal, fEndVal);
       const fmtID = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}) : '…';
       preTableHtml = `<div style="background: linear-gradient(90deg, rgba(139,92,246,0.18), rgba(139,92,246,0.05)); border:1px solid rgba(139,92,246,0.35); border-radius:12px; padding:10px 14px; margin-bottom:10px; font-size:12px; color:#c4b5fd; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <span style="font-size:15px;">🗓️</span>
+        <span style="font-size:15px;"></span>
         <b style="color:#e9d5ff;">MODE PERIODE:</b> Menampilkan stok periode <b style="color:#fff;">${fmtID(fStartVal)}</b> s/d <b style="color:#fff;">${fmtID(fEndVal)}</b>.
         <span style="color:#a78bfa;">Awal Periode = stok awal + seluruh mutasi sebelum tanggal mulai · Total In/Out = transaksi di dalam periode · Akhir Periode = sisa stok pada akhir periode.</span>
       </div>`;
     } else {
       rows = data[key] || [];
-      preTableHtml = `<div style="background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.25);border-radius:10px;padding:8px 12px;margin-bottom:9px;font-size:10px;color:#a5f3fc;">🧮 Validasi otomatis: <b>Stok Akhir = Stok Awal + Total IN − Total OUT</b>. Seluruh transaksi historis dengan kode lama yang dikenali ikut dihitung.</div>`;
+      preTableHtml = `<div style="background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.25);border-radius:10px;padding:8px 12px;margin-bottom:9px;font-size:10px;color:#a5f3fc;">Validasi otomatis: <b>Stok Akhir = Stok Awal + Total IN − Total OUT</b>. Seluruh transaksi historis dengan kode lama yang dikenali ikut dihitung.</div>`;
     }
 
     rows = applyGlobalStockFilter(rows, key.toUpperCase());
@@ -4213,7 +4326,7 @@ function renderContent() {
         } else if (c.type === 'mono_resi') {
           content = val && val !== '-' ? '<span style="font-family:monospace; font-weight:700; color:#58a6ff;">' + val + '</span>' : '<span class="text-muted">—</span>';
         } else if (c.type === 'master_photo') {
-          content = val && val !== '-' ? `<button class="btn" style="padding:2px 6px; font-size:10px; color:#58a6ff; border-color:#58a6ff;" onclick="viewFotoSj('${val}')">📷 Lihat Foto</button>` : '<span class="text-muted">— No Foto</span>';
+          content = val && val !== '-' ? `<button class="btn" style="padding:2px 6px; font-size:10px; color:#58a6ff; border-color:#58a6ff;" onclick="viewFotoSj('${val}')">Lihat Foto</button>` : '<span class="text-muted">— No Foto</span>';
         } else if (c.type === 'status') {
           const badge = val || 'ok';
           content = '<span class="badge ' + badge + '"><span class="pulse-dot ' + badge + '"></span>' + getStatusText(r.buffer, r.akhir) + '</span>';
@@ -4234,14 +4347,14 @@ function renderContent() {
             : `<span class="badge crit" title="Selisih perhitungan: ${fmt(difference)}">! SELISIH ${fmt(difference)}</span>`;
         } else if (c.type === 'action_master') {
           content = !isLoggedIn() ? '—' : `
-            <button class="btn" style="padding:2px 6px; font-size:10px;" onclick="editMaster('${r.id}')" title="Edit">✏️</button>
-            <button class="btn btn-danger" style="padding:2px 6px; font-size:10px;" onclick="deleteMaster('${r.id}')" title="Hapus">🗑️</button>
+            <button class="btn" style="padding:2px 6px; font-size:10px;" onclick="editMaster('${r.id}')" title="Edit">Edit</button>
+            <button class="btn btn-danger" style="padding:2px 6px; font-size:10px;" onclick="deleteMaster('${r.id}')" title="Hapus">Hapus</button>
           `;
         } else if (c.type === 'action_log') {
           content = !isLoggedIn() ? '—' : `
-            <button class="btn" style="padding:2px 6px; font-size:10px; color:#58a6ff; border-color:#58a6ff;" onclick="printLog('${r.id}')" title="Cetak Bukti Transaksi">🖨️</button>
-            <button class="btn" style="padding:2px 6px; font-size:10px;" onclick="editLog('${r.id}')" title="Edit">✏️</button>
-            <button class="btn btn-danger" style="padding:2px 6px; font-size:10px;" onclick="deleteLog('${r.id}')" title="Hapus">🗑️</button>
+            <button class="btn" style="padding:2px 6px; font-size:10px; color:#58a6ff; border-color:#58a6ff;" onclick="printLog('${r.id}')" title="Cetak Bukti Transaksi"></button>
+            <button class="btn" style="padding:2px 6px; font-size:10px;" onclick="editLog('${r.id}')" title="Edit">Edit</button>
+            <button class="btn btn-danger" style="padding:2px 6px; font-size:10px;" onclick="deleteLog('${r.id}')" title="Hapus">Hapus</button>
           `;
         }
         html += `<td class="${tdCls.trim()}" title="${String(val).replace(/"/g, '&quot;')}">${content}</td>`;
@@ -4332,14 +4445,14 @@ function exportLogByWarehouse(warehouse) {
   }));
 
   if (typeof XLSX === 'undefined') {
-    showToast('❌ Fitur ekspor Excel tidak aktif karena CDN SheetJS (XLSX) tidak dapat dimuat!', 'error');
+    showToast('Fitur ekspor Excel tidak aktif karena CDN SheetJS (XLSX) tidak dapat dimuat!', 'error');
     return;
   }
   const ws = XLSX.utils.json_to_sheet(exportRows);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, `Log_${warehouse}`);
   XLSX.writeFile(wb, `Log_Transaksi_${warehouse}_${start}_sd_${end}.xlsx`);
-  showToast(`✅ File Excel Log ${warehouse} berhasil didownload!`, 'success');
+  showToast(`File Excel Log ${warehouse} berhasil didownload!`, 'success');
 }
 
 // ===== DOWNLOAD REKAP STOK TERPISAH (HO / AGEN / RETURN) =====
@@ -4388,7 +4501,7 @@ function exportStokByWarehouse(key) {
   });
 
   if (typeof XLSX === 'undefined') {
-    showToast('❌ Fitur ekspor Excel tidak aktif karena CDN SheetJS (XLSX) tidak dapat dimuat!', 'error');
+    showToast('Fitur ekspor Excel tidak aktif karena CDN SheetJS (XLSX) tidak dapat dimuat!', 'error');
     return;
   }
 
@@ -4402,7 +4515,7 @@ function exportStokByWarehouse(key) {
   XLSX.writeFile(wb, `Rekap_Stok_${label}_${suffix}.xlsx`);
 
   const periodeMsg = periodMode ? ` (periode ${fStartVal || '…'} s/d ${fEndVal || '…'})` : '';
-  showToast(`✅ Rekap Stok ${label}${periodeMsg} berhasil didownload!`, 'success');
+  showToast(`Rekap Stok ${label}${periodeMsg} berhasil didownload!`, 'success');
 }
 
 function renderWarehouseCharts(warehouseKey) {
@@ -4441,11 +4554,11 @@ function renderWarehouseCharts(warehouseKey) {
       console.warn('Chart.js is not loaded. Displaying fallback message.');
       const c1 = document.getElementById('warehouseHealthChart');
       if (c1) {
-        c1.parentElement.innerHTML = '<div style="color: #8b949e; font-size: 11px; text-align: center; padding: 20px;">⚠️ Grafik tidak dapat dimuat (CDN Chart.js terblokir/offline)</div>';
+        c1.parentElement.innerHTML = '<div style="color: #8b949e; font-size: 11px; text-align: center; padding: 20px;">Grafik tidak dapat dimuat (CDN Chart.js terblokir/offline)</div>';
       }
       const c2 = document.getElementById('warehouseOutflowChart');
       if (c2) {
-        c2.parentElement.innerHTML = '<div style="color: #8b949e; font-size: 11px; text-align: center; padding: 20px;">⚠️ Grafik tidak dapat dimuat (CDN Chart.js terblokir/offline)</div>';
+        c2.parentElement.innerHTML = '<div style="color: #8b949e; font-size: 11px; text-align: center; padding: 20px;">Grafik tidak dapat dimuat (CDN Chart.js terblokir/offline)</div>';
       }
       return;
     }
@@ -4641,12 +4754,12 @@ async function saveEditMaster() {
     const extension = file.name.split('.').pop() || 'jpg';
     const fileName = `master_${newKode}_${Date.now()}.${extension}`;
     
-    showToast('⏳ Mengunggah foto contoh barang...', 'info');
+    showToast('Mengunggah foto contoh barang...', 'info');
     try {
       fotoUrl = await uploadFotoSj(file, fileName);
     } catch (err) {
       console.error('Master photo upload failed:', err);
-      const proceed = confirm(`⚠️ Gagal mengunggah foto contoh: ${err.message}.\n\nApakah Anda ingin tetap menyimpan perubahan master tanpa foto?`);
+      const proceed = confirm(`Gagal mengunggah foto contoh: ${err.message}.\n\nApakah Anda ingin tetap menyimpan perubahan master tanpa foto?`);
       if (!proceed) return;
     }
   }
@@ -4678,13 +4791,13 @@ async function saveEditMaster() {
   if (old.status !== newStatus) {
     await syncToGAS('Master_' + old.status, null, 'delete', old.kode);
     const res = await syncToGAS('Master_' + newStatus, [newKode, newNama, newStatus, newSatuan, newBuffer, newAwal, fotoUrl], 'append');
-    if (!res.success) showToast('⚠️ Gagal sinkron perpindahan ke GAS', 'error');
-    else showToast('✅ Master barang berhasil dipindah ke ' + newStatus + '!', 'success');
+    if (!res.success) showToast('Gagal sinkron perpindahan ke GAS', 'error');
+    else showToast('Master barang berhasil dipindah ke ' + newStatus + '!', 'success');
   } 
   else {
     const res = await syncToGAS('Master_' + newStatus, [newKode, newNama, newStatus, newSatuan, newBuffer, newAwal, fotoUrl], 'update', old.kode);
-    if (!res.success) showToast('⚠️ Gagal sinkron update ke GAS: ' + (res.message || ''), 'error');
-    else showToast('✅ Master barang berhasil diperbarui!', 'success');
+    if (!res.success) showToast('Gagal sinkron update ke GAS: ' + (res.message || ''), 'error');
+    else showToast('Master barang berhasil diperbarui!', 'success');
   }
 
   if (fileInput) fileInput.value = '';
@@ -4757,7 +4870,7 @@ async function saveEditLog() {
     simStock = simStock + simIn - simOut;
 
     if (simStock < 0) {
-      showToast(`❌ Transaksi dibatalkan! Akan menyebabkan stok negatif (${simStock}) pada item ${newKode}!`, 'error');
+      showToast(`Transaksi dibatalkan! Akan menyebabkan stok negatif (${simStock}) pada item ${newKode}!`, 'error');
       return;
     }
   }
@@ -4794,18 +4907,18 @@ async function saveEditLog() {
   saveData();
   addAudit('EDIT_LOG', `Mengubah transaksi tiket: ${newTicket} (${newKode})`);
   
-  showToast('⏳ Menyimpan Perubahan...', 'info');
+  showToast('Menyimpan Perubahan...', 'info');
   const res = await syncToGAS('Log_Transaksi', [id, newTgl, newTicket, newKode, master.item, master.status, inVal, outVal, newGerai, newKet, actor, old.no_resi || '-'], 'update', id);
   
   hideEditLog();
   refreshAll();
 
   if (res && res.isOffline) {
-    showToast('⚠️ Offline: Perubahan disimpan lokal & masuk antrean sinkronisasi!', 'warn');
+    showToast('Offline: Perubahan disimpan lokal & masuk antrean sinkronisasi!', 'warn');
   } else if (res && res.success) {
-    showToast('✅ Transaksi berhasil diperbarui & disinkronkan!', 'success');
+    showToast('Transaksi berhasil diperbarui & disinkronkan!', 'success');
   } else {
-    showToast('❌ Gagal menyimpan perubahan transaksi!', 'error');
+    showToast('Gagal menyimpan perubahan transaksi!', 'error');
   }
 }
 
@@ -4822,7 +4935,7 @@ async function saveMaster() {
 
   // Prevent duplicate code in master
   if (data.master.some(m => m.kode.toLowerCase() === kode.toLowerCase())) {
-    showToast('❌ Kode barang sudah terdaftar!', 'error');
+    showToast('Kode barang sudah terdaftar!', 'error');
     return;
   }
 
@@ -4834,12 +4947,12 @@ async function saveMaster() {
     const extension = file.name.split('.').pop() || 'jpg';
     const fileName = `master_${kode}_${Date.now()}.${extension}`;
     
-    showToast('⏳ Mengunggah foto contoh barang...', 'info');
+    showToast('Mengunggah foto contoh barang...', 'info');
     try {
       fotoUrl = await uploadFotoSj(file, fileName);
     } catch (err) {
       console.error('Master photo upload failed:', err);
-      const proceed = confirm(`⚠️ Gagal mengunggah foto contoh: ${err.message}.\n\nApakah Anda ingin tetap menyimpan barang tanpa foto?`);
+      const proceed = confirm(`Gagal mengunggah foto contoh: ${err.message}.\n\nApakah Anda ingin tetap menyimpan barang tanpa foto?`);
       if (!proceed) return;
     }
   }
@@ -4866,7 +4979,7 @@ async function saveMaster() {
   saveData();
   addAudit('CREATE_MASTER', `Menambah master item baru: ${kode} - ${nama} (${status})`);
   
-  showToast('⏳ Menyimpan Master Baru...', 'info');
+  showToast('Menyimpan Master Baru...', 'info');
   const targetSheet = 'Master_' + status; 
   const res = await syncToGAS(targetSheet, [kode, nama, status, satuan, buffer, awal, fotoUrl], 'append');
   
@@ -4876,11 +4989,11 @@ async function saveMaster() {
   if (fileInput) fileInput.value = '';
   
   if (res && res.isOffline) {
-    showToast('⚠️ Offline: Master disimpan lokal & masuk antrean sinkronisasi!', 'warn');
+    showToast('Offline: Master disimpan lokal & masuk antrean sinkronisasi!', 'warn');
   } else if (res && res.success) {
-    showToast('✅ Item berhasil ditambahkan & disinkronkan ke ' + status + '!', 'success');
+    showToast('Item berhasil ditambahkan & disinkronkan ke ' + status + '!', 'success');
   } else {
-    showToast('❌ Gagal menambahkan item master!', 'error');
+    showToast('Gagal menambahkan item master!', 'error');
   }
 }
 
@@ -4942,7 +5055,7 @@ async function submitTrx() {
   const newStatus = stock.status || 'ok';
   triggerEmailAlertIfNeeded(kode, prevStatus, newStatus);
   
-  showToast('⏳ Menyimpan transaksi dan Auto Transfer ke Cloud...', 'info');
+  showToast('Menyimpan transaksi dan Auto Transfer ke Cloud...', 'info');
   const rowsToSync = [[id, tgl, ticket, kode, master.item, stat, inVal, outVal, gerai, ket, actor, '-'], ...autoTransferResult.rows];
   const res = await syncBulkToGAS('Log_Transaksi', rowsToSync);
   
@@ -4953,11 +5066,11 @@ async function submitTrx() {
   document.getElementById('inKet').value = '';
   
   if (res && res.isOffline) {
-    showToast('⚠️ Offline: Transaksi disimpan lokal & masuk antrean sinkronisasi!', 'warn');
+    showToast('Offline: Transaksi disimpan lokal & masuk antrean sinkronisasi!', 'warn');
   } else if (res && res.success) {
-    showToast(`✅ Transaksi tersimpan${autoTransferResult.transfers.length ? ` · ${autoTransferResult.transfers.length} Auto Transfer dibuat` : ''}${autoTransferResult.warnings.length ? ` · ${autoTransferResult.warnings.join(' | ')}` : ''}!`, autoTransferResult.warnings.length ? 'warn' : 'success');
+    showToast(`Transaksi tersimpan${autoTransferResult.transfers.length ? ` · ${autoTransferResult.transfers.length} Auto Transfer dibuat` : ''}${autoTransferResult.warnings.length ? ` · ${autoTransferResult.warnings.join(' | ')}` : ''}!`, autoTransferResult.warnings.length ? 'warn' : 'success');
   } else {
-    showToast('❌ Gagal menyimpan transaksi!', 'error');
+    showToast('Gagal menyimpan transaksi!', 'error');
   }
 }
 
@@ -4982,11 +5095,11 @@ async function saveStockMapping(){
   const agenCode=document.getElementById('mappingAgenCode')?.value,hoCode=document.getElementById('mappingHoCode')?.value;if(!agenCode||!hoCode)return;
   const payload={agen_code:agenCode,ho_code:hoCode,active:true,updated_at:new Date().toISOString()};
   const {error}=await supabaseClient.from('stock_mappings').upsert(payload);
-  if(error){showToast('❌ Gagal simpan mapping: '+(error.message||JSON.stringify(error)),'error');return;}
-  const idx=(data.stock_mappings||[]).findIndex(m=>m.agen_code===agenCode);if(idx>=0)data.stock_mappings[idx]=payload;else data.stock_mappings.push(payload);saveData();renderStockMappings();addAudit('MAPPING_STOCK',`${agenCode} -> ${hoCode}`);showToast('✅ Mapping HO–AGEN tersimpan.','success');
+  if(error){showToast('Gagal simpan mapping: '+(error.message||JSON.stringify(error)),'error');return;}
+  const idx=(data.stock_mappings||[]).findIndex(m=>m.agen_code===agenCode);if(idx>=0)data.stock_mappings[idx]=payload;else data.stock_mappings.push(payload);saveData();renderStockMappings();addAudit('MAPPING_STOCK',`${agenCode} -> ${hoCode}`);showToast('Mapping HO–AGEN tersimpan.','success');
 }
 async function deleteStockMapping(agenCode){
-  if(!isAdmin())return;if(!confirm(`Hapus mapping manual ${agenCode}?`))return;const {error}=await supabaseClient.from('stock_mappings').delete().eq('agen_code',agenCode);if(error){showToast('❌ '+(error.message||JSON.stringify(error)),'error');return;}data.stock_mappings=(data.stock_mappings||[]).filter(m=>m.agen_code!==agenCode);saveData();renderStockMappings();showToast('Mapping manual dihapus.','success');
+  if(!isAdmin())return;if(!confirm(`Hapus mapping manual ${agenCode}?`))return;const {error}=await supabaseClient.from('stock_mappings').delete().eq('agen_code',agenCode);if(error){showToast(''+(error.message||JSON.stringify(error)),'error');return;}data.stock_mappings=(data.stock_mappings||[]).filter(m=>m.agen_code!==agenCode);saveData();renderStockMappings();showToast('Mapping manual dihapus.','success');
 }
 function buildAutomaticTransferRows(targetDates={},actor='System') {
   recalculateStok();
@@ -5086,7 +5199,7 @@ async function processTransfer() {
     [logIn.id, logIn.tanggal, logIn.ticket, logIn.kode, logIn.item, logIn.status, logIn.in, logIn.out, logIn.gerai, logIn.ket, logIn.user, '-']
   ];
   
-  showToast('⏳ Menyimpan Transfer di Cloud...', 'info');
+  showToast('Menyimpan Transfer di Cloud...', 'info');
   const res = await syncBulkToGAS('Log_Transaksi', rowsToSync);
   
   refreshAll();
@@ -5097,11 +5210,11 @@ async function processTransfer() {
   document.getElementById('trfAgenItem').value = '';
 
   if (res && res.isOffline) {
-    showToast('⚠️ Offline: Transfer disimpan lokal & masuk antrean sinkronisasi!', 'warn');
+    showToast('Offline: Transfer disimpan lokal & masuk antrean sinkronisasi!', 'warn');
   } else if (res && res.success) {
-    showToast('✅ Transfer berhasil diproses & disinkronkan!', 'success');
+    showToast('Transfer berhasil diproses & disinkronkan!', 'success');
   } else {
-    showToast('❌ Gagal memproses transfer!', 'error');
+    showToast('Gagal memproses transfer!', 'error');
   }
 }
 
@@ -5139,7 +5252,7 @@ async function processOpname() {
   saveData();
   addAudit('OPNAME', `Stok Opname ${kode} fisik: ${fisik} (Selisih: ${selisih})`);
   
-  showToast('⏳ Menyimpan Opname di Cloud...', 'info');
+  showToast('Menyimpan Opname di Cloud...', 'info');
   const res = await syncToGAS('Log_Transaksi', [id, tgl, 'OPN-' + Date.now().toString().slice(-6), kode, master.item, stat, inVal, outVal, 'OPNAME', ket, actor, '-'], 'append');
   
   refreshAll();
@@ -5147,11 +5260,11 @@ async function processOpname() {
   document.getElementById('opnItem').value = '';
   
   if (res && res.isOffline) {
-    showToast('⚠️ Offline: Opname disimpan lokal & masuk antrean sinkronisasi!', 'warn');
+    showToast('Offline: Opname disimpan lokal & masuk antrean sinkronisasi!', 'warn');
   } else if (res && res.success) {
-    showToast('✅ Opname berhasil disinkronkan!', 'success');
+    showToast('Opname berhasil disinkronkan!', 'success');
   } else {
-    showToast('❌ Gagal memproses opname!', 'error');
+    showToast('Gagal memproses opname!', 'error');
   }
 }
 
@@ -5285,7 +5398,7 @@ function renderStokHarian(recalculate = true) {
   const paginatedRows = filteredRows.slice(startIndex, startIndex + stokHarianRowsPerPage);
 
   document.getElementById('tableContent').innerHTML = `
-    <div style="margin-bottom:10px; color:#f2a93b; font-size:12px;">📊 Laporan Stok Harian Aktif (${totalRows} baris)</div>
+    <div style="margin-bottom:10px; color:#f2a93b; font-size:12px;">Laporan Stok Harian Aktif (${totalRows} baris)</div>
     <div class="table-wrap"><div class="scroll">
       <table style="table-layout: auto;">
         <colgroup>
@@ -5388,19 +5501,19 @@ function exportStokHarian() {
   if (rows.length === 0) { showToast('Tidak ada data!', 'error'); return; }
   
   if (typeof XLSX === 'undefined') {
-    showToast('❌ Fitur ekspor Excel tidak aktif karena CDN SheetJS (XLSX) tidak dapat dimuat!', 'error');
+    showToast('Fitur ekspor Excel tidak aktif karena CDN SheetJS (XLSX) tidak dapat dimuat!', 'error');
     return;
   }
   const ws = XLSX.utils.json_to_sheet(rows);
   const wb = XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb, ws, 'Report_Stok_Pivot');
   XLSX.writeFile(wb, `Laporan_Stok_Pivot_${start}_sd_${end}.xlsx`);
-  showToast('✅ Laporan Excel Pivot didownload!', 'success');
+  showToast('Laporan Excel Pivot didownload!', 'success');
 }
 
 async function syncReportToGAS() {
   if (!isLoggedIn()) { showToast('Login dulu!', 'error'); return; }
-  showToast('💡 Pada Supabase, laporan dihitung langsung secara real-time dari database. Tidak perlu lagi menulis file report fisik ke cloud!', 'info');
+  showToast('Pada Supabase, laporan dihitung langsung secara real-time dari database. Tidak perlu lagi menulis file report fisik ke cloud!', 'info');
 }
 
 document.getElementById('fileUpload')?.addEventListener('change', function(e) {
@@ -5414,7 +5527,7 @@ document.getElementById('fileUpload')?.addEventListener('change', function(e) {
 async function processBulk() {
   if (!isLoggedIn()) { showToast('Login dulu!', 'error'); return; }
   if (typeof XLSX === 'undefined') {
-    showToast('❌ Fitur Bulk Upload tidak aktif karena CDN SheetJS (XLSX) tidak dapat dimuat!', 'error');
+    showToast('Fitur Bulk Upload tidak aktif karena CDN SheetJS (XLSX) tidak dapat dimuat!', 'error');
     return;
   }
   const fileInput = document.getElementById('fileUpload');
@@ -5558,10 +5671,10 @@ async function processBulk() {
       saveData();
       addAudit('BULK_UPLOAD', `Upload massal ${count} transaksi via Excel${negativeStockCount > 0 ? ` · ${negativeStockCount} baris menyebabkan saldo minus (diizinkan)` : ''}`);
       if (rowsToSync.length > 0) {
-        showToast('⏳ Menyinkronkan data massal ke GAS...', 'info');
+        showToast('Menyinkronkan data massal ke GAS...', 'info');
         const res = await syncBulkToGAS('Log_Transaksi', rowsToSync);
         if (!res.success) {
-          showToast('⚠️ Gagal sinkron massal ke GAS: ' + (res.message || ''), 'error');
+          showToast('Gagal sinkron massal ke GAS: ' + (res.message || ''), 'error');
         }
       }
       refreshAll();
@@ -5571,12 +5684,12 @@ async function processBulk() {
       const transferInfo = autoTransferResult.transfers.length > 0 ? ` · ${autoTransferResult.transfers.length} auto-transfer dibuat` : '';
       const warningInfo = autoTransferResult.warnings.length ? ` · PERINGATAN: ${autoTransferResult.warnings.join(' | ')}` : '';
       if (replaceCount > 0) {
-        showToast(`✅ Berhasil: ${count} data baru, ${replaceCount} data diperbarui${minusInfo}${transferInfo}${warningInfo}!`, autoTransferResult.warnings.length ? 'warn' : 'success');
+        showToast(`Berhasil: ${count} data baru, ${replaceCount} data diperbarui${minusInfo}${transferInfo}${warningInfo}!`, autoTransferResult.warnings.length ? 'warn' : 'success');
       } else {
-        showToast(`✅ ${count} transaksi berhasil diimpor${minusInfo}${transferInfo}${warningInfo}!`, autoTransferResult.warnings.length ? 'warn' : 'success');
+        showToast(`${count} transaksi berhasil diimpor${minusInfo}${transferInfo}${warningInfo}!`, autoTransferResult.warnings.length ? 'warn' : 'success');
       }
     } catch(err) {
-      showToast('❌ Gagal: ' + err.message, 'error');
+      showToast('Gagal: ' + err.message, 'error');
     }
   };
   reader.readAsArrayBuffer(fileInput.files[0]);
@@ -5682,14 +5795,14 @@ function onResiFileSelect() {
 async function processResiSync() {
   if (!isLoggedIn()) { showToast('Login dulu!', 'error'); return; }
   if (typeof XLSX === 'undefined') {
-    showToast('❌ Fitur Sinkronisasi Resi tidak aktif karena CDN SheetJS (XLSX) tidak dapat dimuat!', 'error');
+    showToast('Fitur Sinkronisasi Resi tidak aktif karena CDN SheetJS (XLSX) tidak dapat dimuat!', 'error');
     return;
   }
   const fileInput = document.getElementById('fileResiUpload');
   if (!fileInput || !fileInput.files.length) { showToast('Pilih file laporan resi (CSV/Excel) terlebih dahulu!', 'error'); return; }
 
   setStatus('syncing', 'SYNCING RESI...');
-  showToast('⏳ Membaca dan menganalisis berkas resi...', 'info');
+  showToast('Membaca dan menganalisis berkas resi...', 'info');
 
   const reader = new FileReader();
   reader.onload = async function(e) {
@@ -5792,14 +5905,14 @@ async function processResiSync() {
 
       const totalActions = matchCount + insertCount;
       if (totalActions === 0) {
-        showToast('ℹ️ Tidak ada data baru untuk dicocokkan atau diinput.', 'info');
+        showToast('ℹ Tidak ada data baru untuk dicocokkan atau diinput.', 'info');
         setStatus('online', 'ONLINE');
         fileInput.value = '';
         document.getElementById('fileResiName').textContent = 'Belum ada file dipilih';
         return;
       }
 
-      showToast(`⏳ Sinkronisasi ${totalActions} data ke Supabase (Cocok: ${matchCount}, Input Baru: ${insertCount})...`, 'info');
+      showToast(`Sinkronisasi ${totalActions} data ke Supabase (Cocok: ${matchCount}, Input Baru: ${insertCount})...`, 'info');
       
       // Kirim pembaruan ke cloud Supabase
       for (let op of syncQueue) {
@@ -5813,12 +5926,12 @@ async function processResiSync() {
 
       fileInput.value = '';
       document.getElementById('fileResiName').textContent = 'Belum ada file dipilih';
-      showToast(`✅ Sukses besar! ${matchCount} No Resi diperbarui & ${insertCount} Transaksi baru diinput otomatis!`, 'success');
+      showToast(`Sukses besar! ${matchCount} No Resi diperbarui & ${insertCount} Transaksi baru diinput otomatis!`, 'success');
       setStatus('online', 'ONLINE');
 
     } catch (err) {
       console.error('Resi sync failed:', err);
-      showToast('❌ Gagal melakukan sinkronisasi: ' + err.message, 'error');
+      showToast('Gagal melakukan sinkronisasi: ' + err.message, 'error');
       setStatus('online', 'ONLINE');
     }
   };
@@ -5851,7 +5964,7 @@ async function saveEmailSettings() {
   }
 
   if (emails.length > 5) {
-    showToast('⚠️ Maksimal 5 alamat email penerima yang diperbolehkan!', 'error');
+    showToast('Maksimal 5 alamat email penerima yang diperbolehkan!', 'error');
     return;
   }
 
@@ -5859,7 +5972,7 @@ async function saveEmailSettings() {
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const invalidEmails = emails.filter(e => !emailRegex.test(e));
   if (invalidEmails.length > 0) {
-    showToast(`⚠️ Format email tidak valid: ${invalidEmails.join(', ')}`, 'error');
+    showToast(`Format email tidak valid: ${invalidEmails.join(', ')}`, 'error');
     return;
   }
 
@@ -5873,14 +5986,14 @@ async function saveEmailSettings() {
   document.getElementById('emailTarget').value = normalizedTarget;
 
   // SINKRONKAN SETELAN EMAIL KE CLOUD SUPABASE (DIBUTUHKAN UNTUK DAILY CRON ALERTS!)
-  showToast('⏳ Menyinkronkan setelan email ke Cloud...', 'info');
+  showToast('Menyinkronkan setelan email ke Cloud...', 'info');
   const res = await syncToGAS('email_settings', [normalizedTarget, smtpUser, smtpPass, active], 'upsert');
 
   if (res && res.success) {
-    showToast(`✅ Setelan ${emails.length} email alerts berhasil disimpan & disinkronkan!`, 'success');
+    showToast(`Setelan ${emails.length} email alerts berhasil disimpan & disinkronkan!`, 'success');
   } else {
     const errMsg = res ? res.message : 'Koneksi terputus';
-    showToast(`⚠️ ${errMsg}`, 'error');
+    showToast(`${errMsg}`, 'error');
   }
 }
 
@@ -5917,7 +6030,7 @@ async function triggerEmailAlertIfNeeded(kodeItem, prevStatus, newStatus) {
       const stock = data[targetKey].find(i => i.kode === kodeItem);
       if (!stock) return;
 
-      showToast(`✉️ Mengirim email peringatan stok ${newStatus === 'crit' ? 'KRITIS' : 'WASPADA'}...`, 'info');
+      showToast(`Mengirim email peringatan stok ${newStatus === 'crit' ? 'KRITIS' : 'WASPADA'}...`, 'info');
       
       const payload = {
         item_name: master.item,
@@ -5937,7 +6050,7 @@ async function triggerEmailAlertIfNeeded(kodeItem, prevStatus, newStatus) {
       });
 
       if (response.ok) {
-        showToast('📧 Email notifikasi berhasil dikirim!', 'success');
+        showToast('Email notifikasi berhasil dikirim!', 'success');
       } else {
         console.error('Failed to send email:', await response.json());
       }
@@ -5959,8 +6072,8 @@ async function sendTestEmail() {
   }
 
   const btn = document.getElementById('testEmailBtn');
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ Mengirim...'; }
-  showToast('✉️ Mengirim email uji coba...', 'info');
+  if (btn) { btn.disabled = true; btn.textContent = 'Mengirim...'; }
+  showToast('Mengirim email uji coba...', 'info');
 
   try {
     const response = await fetch('/api/email', {
@@ -5980,11 +6093,11 @@ async function sendTestEmail() {
 
     const res = await response.json();
     if (response.ok && res.success) {
-      showToast('📧 Email uji coba berhasil terkirim! Periksa inbox Anda.', 'success');
+      showToast('Email uji coba berhasil terkirim! Periksa inbox Anda.', 'success');
     } else {
       const errMsg = res.error || 'Gagal mengirim email';
       console.error('Email test failed:', res);
-      alert(`❌ Gagal mengirim email: ${errMsg}
+      alert(`Gagal mengirim email: ${errMsg}
 
 Tips Penting:
 1. Jika pengirim menggunakan GMAIL, Anda Wajib menggunakan "App Password" (Sandi Aplikasi) 16 karakter dari Google Account Security Anda!
@@ -5992,16 +6105,16 @@ Tips Penting:
     }
   } catch (e) {
     console.error('Test email failed:', e);
-    showToast('❌ Gagal koneksi ke server email: ' + e.message, 'error');
+    showToast('Gagal koneksi ke server email: ' + e.message, 'error');
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '🧪 Kirim Email Uji Coba'; }
+    if (btn) { btn.disabled = false; btn.textContent = 'Kirim Email Uji Coba'; }
   }
 }
 
 async function cleanDuplicateLogs() {
   if (!isAdmin()) { showToast('Akses terbatas admin!', 'error'); return; }
   
-  showToast('🔍 Memindai database untuk mencari data ganda...', 'info');
+  showToast('Memindai database untuk mencari data ganda...', 'info');
   
   const seen = new Set();
   const duplicateIds = [];
@@ -6025,15 +6138,15 @@ async function cleanDuplicateLogs() {
   });
 
   if (duplicateIds.length === 0) {
-    showToast('✅ Hebat! Database Anda sudah bersih, tidak ditemukan transaksi ganda.', 'success');
+    showToast('Hebat! Database Anda sudah bersih, tidak ditemukan transaksi ganda.', 'success');
     return;
   }
 
-  const confirmClean = confirm(`⚠️ DETEKSI SUKSES!\n\nDitemukan sebanyak ${duplicateIds.length} transaksi ganda (duplikat) di database Anda akibat proses upload lama.\n\nApakah Anda yakin ingin menghapus ${duplicateIds.length} baris ganda ini secara otomatis dari Supabase untuk memperbaiki laporan stok?`);
+  const confirmClean = confirm(`DETEKSI SUKSES!\n\nDitemukan sebanyak ${duplicateIds.length} transaksi ganda (duplikat) di database Anda akibat proses upload lama.\n\nApakah Anda yakin ingin menghapus ${duplicateIds.length} baris ganda ini secara otomatis dari Supabase untuk memperbaiki laporan stok?`);
   if (!confirmClean) return;
 
   setStatus('syncing', 'CLEANING...');
-  showToast(`⏳ Menghapus ${duplicateIds.length} baris ganda dari Supabase...`, 'info');
+  showToast(`Menghapus ${duplicateIds.length} baris ganda dari Supabase...`, 'info');
 
   try {
     // Hapus dari memori lokal
@@ -6048,13 +6161,13 @@ async function cleanDuplicateLogs() {
     refreshAll();
 
     if (res && res.isOffline) {
-      showToast('⚠️ Offline: Pembersihan dicatat lokal & masuk antrean sinkronisasi!', 'warn');
+      showToast('Offline: Pembersihan dicatat lokal & masuk antrean sinkronisasi!', 'warn');
     } else {
-      showToast(`✅ Sukses besar! ${duplicateIds.length} data transaksi ganda berhasil dibersihkan!`, 'success');
+      showToast(`Sukses besar! ${duplicateIds.length} data transaksi ganda berhasil dibersihkan!`, 'success');
     }
   } catch (err) {
     console.error('Cleanup failed:', err);
-    showToast('❌ Gagal membersihkan data ganda: ' + err.message, 'error');
+    showToast('Gagal membersihkan data ganda: ' + err.message, 'error');
   }
   setStatus('online', 'ONLINE');
 }
@@ -6126,12 +6239,12 @@ function renderPoHistory() {
         <td><span class="badge warn" style="font-size:9px;">${d.user_penerima || 'System'}</span></td>
         <td>
           ${d.foto_sj_url && d.foto_sj_url !== '-' ? `
-            <button class="btn" style="padding:2px 6px; font-size:10px; color:#58a6ff; border-color:#58a6ff;" onclick="viewFotoSj('${d.foto_sj_url}')">📷 Lihat Foto</button>
+            <button class="btn" style="padding:2px 6px; font-size:10px; color:#58a6ff; border-color:#58a6ff;" onclick="viewFotoSj('${d.foto_sj_url}')">Lihat Foto</button>
           ` : '<span class="text-muted">— No Foto</span>'}
         </td>
         <td class="text-muted">${d.keterangan || '-'}</td>
         <td>
-          <button class="btn btn-danger" style="padding:2px 6px; font-size:10px;" onclick="deletePoDelivery('${d.id}')">🗑️ Hapus</button>
+          <button class="btn btn-danger" style="padding:2px 6px; font-size:10px;" onclick="deletePoDelivery('${d.id}')">Hapus</button>
         </td>
       </tr>
     `;
@@ -6232,7 +6345,7 @@ async function submitNewPo() {
   saveData();
   addAudit('CREATE_PO', `Membuat PO baru: ${noPo} (${vendor}) senilai ${qty} ${master.satuan}`);
 
-  showToast('⏳ Menyimpan PO di Cloud...', 'info');
+  showToast('Menyimpan PO di Cloud...', 'info');
   // Sinkronkan ke tabel "purchase_orders" di Supabase
   const res = await syncToGAS('purchase_orders', [id, tgl, master.item, kode, dueDate, vendor, noPo, gudang, qty], 'append');
 
@@ -6245,11 +6358,11 @@ async function submitNewPo() {
   switchPoTab('list');
 
   if (res && res.isOffline) {
-    showToast('⚠️ Offline: PO disimpan lokal & masuk antrean sinkronisasi!', 'warn');
+    showToast('Offline: PO disimpan lokal & masuk antrean sinkronisasi!', 'warn');
   } else if (res && res.success) {
-    showToast('✅ PO baru berhasil disimpan & disinkronkan!', 'success');
+    showToast('PO baru berhasil disimpan & disinkronkan!', 'success');
   } else {
-    showToast('❌ Gagal menyimpan PO ke cloud!', 'error');
+    showToast('Gagal menyimpan PO ke cloud!', 'error');
   }
 }
 
@@ -6274,7 +6387,7 @@ async function submitPoDelivery() {
   const sisa = p.qty_order - qtyMasuk;
 
   if (qty > sisa) {
-    const confirmOver = confirm(`⚠️ Perhatian: QTY Masuk (${fmt(qty)}) melampaui sisa kiriman PO (${fmt(sisa)}).\n\nApakah Anda yakin ingin tetap memproses pengiriman lebih ini?`);
+    const confirmOver = confirm(`Perhatian: QTY Masuk (${fmt(qty)}) melampaui sisa kiriman PO (${fmt(sisa)}).\n\nApakah Anda yakin ingin tetap memproses pengiriman lebih ini?`);
     if (!confirmOver) return;
   }
 
@@ -6289,13 +6402,13 @@ async function submitPoDelivery() {
     const extension = file.name.split('.').pop() || 'jpg';
     const fileName = `sj_${noSj}_${Date.now()}.${extension}`;
     
-    showToast('⏳ Mengunggah foto Surat Jalan...', 'info');
+    showToast('Mengunggah foto Surat Jalan...', 'info');
     try {
       fotoUrl = await uploadFotoSj(file, fileName);
-      showToast('✅ Foto Surat Jalan sukses diunggah!', 'success');
+      showToast('Foto Surat Jalan sukses diunggah!', 'success');
     } catch (err) {
       console.error('File upload failed:', err);
-      const proceed = confirm(`⚠️ Gagal mengunggah foto bukti: ${err.message}.\n\nApakah Anda ingin tetap menyimpan data penerimaan barang tanpa foto?`);
+      const proceed = confirm(`Gagal mengunggah foto bukti: ${err.message}.\n\nApakah Anda ingin tetap menyimpan data penerimaan barang tanpa foto?`);
       if (!proceed) return;
     }
   }
@@ -6335,7 +6448,7 @@ async function submitPoDelivery() {
   saveData();
   addAudit('PO_DELIVERY', `Terima sebagian PO ${p.no_po} via Surat Jalan ${noSj} sebanyak ${qty}`);
 
-  showToast('⏳ Menyimpan Penerimaan di Cloud...', 'info');
+  showToast('Menyimpan Penerimaan di Cloud...', 'info');
   // Sinkronkan ke tabel "po_deliveries" di Supabase
   const res1 = await syncToGAS('po_deliveries', [deliveryId, noPo, tgl, noSj, qty, ket, actor, fotoUrl], 'append');
   // Sinkronkan ke tabel "log_transaksi" di Supabase secara otomatis!
@@ -6352,11 +6465,11 @@ async function submitPoDelivery() {
   switchPoTab('history');
 
   if ((res1 && res1.isOffline) || (res2 && res2.isOffline)) {
-    showToast('⚠️ Offline: Penerimaan disimpan lokal & masuk antrean sinkronisasi!', 'warn');
+    showToast('Offline: Penerimaan disimpan lokal & masuk antrean sinkronisasi!', 'warn');
   } else if (res1 && res1.success && res2 && res2.success) {
-    showToast('✅ Penerimaan barang parsial & log transaksi berhasil disimpan!', 'success');
+    showToast('Penerimaan barang parsial & log transaksi berhasil disimpan!', 'success');
   } else {
-    showToast('❌ Gagal sinkronisasi penuh ke cloud!', 'error');
+    showToast('Gagal sinkronisasi penuh ke cloud!', 'error');
   }
 }
 
@@ -6392,7 +6505,7 @@ async function deletePoDelivery(id) {
   }
 
   renderPoHistory();
-  showToast('✅ Penerimaan parsial & transaksi masuk berhasil dihapus!', 'success');
+  showToast('Penerimaan parsial & transaksi masuk berhasil dihapus!', 'success');
 }
 
 function refreshAll() {
@@ -6474,7 +6587,7 @@ document.addEventListener('DOMContentLoaded', function() {
         showPanel(dash);
         const container = document.getElementById('tableContent');
         container.innerHTML = `
-          <div style="margin-bottom:10px; color:#f2a93b; font-size:12px;">🏪 Daftar Gerai Terdaftar (${(data.gerai || []).length} gerai)</div>
+          <div style="margin-bottom:10px; color:#f2a93b; font-size:12px;">Daftar Gerai Terdaftar (${(data.gerai || []).length} gerai)</div>
           <div class="table-wrap"><div class="scroll"><table>
             <thead><tr><th>No</th><th>Nama Gerai / Cabang</th><th>Aksi</th></tr></thead>
             <tbody>
@@ -6482,7 +6595,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <tr>
                   <td>${idx + 1}</td>
                   <td style="font-weight:600; color:#58a6ff;">${g}</td>
-                  <td>${isAdmin() ? `<button class="btn btn-danger" style="padding:2px 8px; font-size:10px;" onclick="deleteGerai('${g}')">🗑️ Hapus</button>` : '—'}</td>
+                  <td>${isAdmin() ? `<button class="btn btn-danger" style="padding:2px 8px; font-size:10px;" onclick="deleteGerai('${g}')">Hapus</button>` : '—'}</td>
                 </tr>
               `).join('')}
             </tbody>
