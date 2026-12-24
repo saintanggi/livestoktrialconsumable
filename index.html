@@ -593,6 +593,16 @@ html[data-theme="light"] [style*="color:#a5f3fc"], html[data-theme="light"] [sty
 html[data-theme="light"] [style*="background:#21262d"], html[data-theme="light"] [style*="background: #21262d"]{ background:var(--surface2) !important; }
 #themeToggleBtn{ white-space:nowrap; }
 </style>
+
+<style>
+/* ===== BERSIH TAMPILAN 24 Des 2026: yang tidak perlu tidak ditampilkan ===== */
+.footer{ display:none !important; }
+#userStatus:empty{ display:none !important; }
+.executive-clickable::after{ content:none !important; display:none !important; }
+.sidebar-footer .status-box:first-child{ background:transparent !important; border:none !important;
+  padding:2px 4px !important; justify-content:flex-start !important; }
+.topbar-title-long{ color:var(--text) !important; font-size:15px !important; }
+</style>
 </head>
 <body>
 <div class="mobile-sidebar-overlay" onclick="toggleMobileMenu(false)"></div>
@@ -610,7 +620,7 @@ html[data-theme="light"] [style*="background:#21262d"], html[data-theme="light"]
   <div class="sidebar-top">
     <div class="brand">
       <h1>LiveStock<span>Consumable</span></h1>
-      <small id="userStatus">LIVE STOK</small>
+      <small id="userStatus"></small>
     </div>
     <div class="dash-buttons" id="dashButtons">
       <button class="dash-btn active" data-dash="home" style="background:#7c3aed18;color:#c4b5fd;border-color:#7c3aed55;">🏠 Beranda</button>
@@ -679,7 +689,7 @@ html[data-theme="light"] [style*="background:#21262d"], html[data-theme="light"]
   <div class="topbar">
     <div class="flex" style="gap: 10px; align-items: center;">
       <button class="btn mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Buka menu">☰</button>
-      <span class="topbar-title-long" style="font-size: 13px; font-weight: bold; color: #f2a93b;">Control Room & Analytics</span>
+      <span class="topbar-title-long" id="topbarTitle" style="font-size: 15px; font-weight: 800;">Beranda</span>
     </div>
     <div class="search-box">
       <button class="btn" id="themeToggleBtn" onclick="toggleTheme()" aria-label="Ganti mode terang atau gelap">☀️ Mode Terang</button>
@@ -2736,7 +2746,6 @@ async function pullData() {
     scheduleSaveData();
     setStatus('online', 'ONLINE');
     localStorage.setItem('livestock_last_sync', new Date().toISOString());
-    showToast('Data & Log berhasil diambil dari Supabase!', 'success');
 
     if (btn) {
       btn.textContent = 'Berhasil';
@@ -2900,7 +2909,7 @@ function updateUI() {
     if (profileCard) profileCard.style.display = 'none';
     loginBtn.style.display = 'inline-block';
     logoutBtn.style.display = 'none';
-    userStatus.textContent = 'PUBLIC VIEW';
+    userStatus.textContent = '';
     authBtns.forEach(b => b.style.display = 'none');
     if (usersBtn) usersBtn.style.display = 'none';
     if (adminFooterActions) adminFooterActions.style.display = 'none';
@@ -3530,6 +3539,9 @@ function approveBulkPreview(){const file=document.getElementById('fileUpload')?.
 
 
 function showPanel(dash) {
+  const titleBtn = document.querySelector(`.dash-btn[data-dash="${dash}"]`);
+  const titleEl = document.getElementById('topbarTitle');
+  if (titleBtn && titleEl) titleEl.textContent = titleBtn.textContent.replace(/Ctrl\+I/g, '').replace(/[^\p{L}\p{N}& ]/gu, '').replace(/\s+/g, ' ').trim() || 'Beranda';
   const panels = {
     system_status: 'panelSystemStatus',
     home: 'panelHome',
